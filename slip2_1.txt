@@ -1,0 +1,59 @@
+==========================================================================================
+SLIP 02 - Q.1
+==========================================================================================
+
+Q.1 Write a Java Program to implement Singleton pattern for multithreading [13 M]
+
+class Singleton {
+    private static volatile Singleton instance;
+
+    private Singleton() {
+        System.out.println("Singleton instance created by thread: "
+                + Thread.currentThread().getName());
+    }
+
+    public static Singleton getInstance() {
+        if (instance == null) {
+            synchronized (Singleton.class) {
+                if (instance == null) {
+                    instance = new Singleton();
+                }
+            }
+        }
+        return instance;
+    }
+}
+
+class MyThread extends Thread {
+    public void run() {
+        Singleton s = Singleton.getInstance();
+        System.out.println(Thread.currentThread().getName()
+                + " got instance with hashcode: " + s.hashCode());
+    }
+}
+
+public class SingletonMultithreadDemo {
+    public static void main(String[] args) {
+        MyThread t1 = new MyThread();
+        MyThread t2 = new MyThread();
+        MyThread t3 = new MyThread();
+        t1.start();
+        t2.start();
+        t3.start();
+    }
+}
+
+------------------------------------------------------------------------------------------
+
+HOW TO RUN Q.1 (Java on Ubuntu)
+
+Install Java (one time only):
+  sudo apt update
+  sudo apt install -y default-jdk
+
+Then:
+  nano SingletonMultithreadDemo.java
+  (paste the code, then Ctrl+O, Enter, Ctrl+X)
+
+  javac SingletonMultithreadDemo.java
+  java SingletonMultithreadDemo

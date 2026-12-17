@@ -1,0 +1,58 @@
+==========================================================================================
+SLIP 18 - Q.2
+==========================================================================================
+
+Q.2 Write a program for LDR to vary the light intensity of LED using Arduino. [13 M]
+
+const int ldrPin = A0;
+const int ledPin = 9;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int ldrValue = analogRead(ldrPin);
+  int brightness = map(ldrValue, 0, 1023, 255, 0);
+
+  analogWrite(ledPin, brightness);
+
+  Serial.print("LDR Value: ");
+  Serial.print(ldrValue);
+  Serial.print("   LED Brightness: ");
+  Serial.println(brightness);
+
+  delay(200);
+}
+
+------------------------------------------------------------------------------------------
+
+HOW TO RUN Q.2 (Arduino Uno)
+
+Hardware / wiring:
+  LDR voltage divider : 5V -> LDR -> A0 -> 10k resistor -> GND
+  LED : long leg (+) -> pin 9 (PWM pin, marked ~) through 220 ohm resistor, short leg -> GND
+
+One-time installation (Arduino IDE):
+  1. Download Arduino IDE 2.x from arduino.cc/en/software and install it.
+  2. Connect the Arduino Uno to the PC with a USB cable (install CH340 driver if the
+     port does not show up on a clone board).
+
+Steps (Arduino IDE, real board):
+  1. Open Arduino IDE -> File -> New Sketch, delete the default code, paste the Q.2 code.
+  2. Tools -> Board -> Arduino AVR Boards -> Arduino Uno.
+  3. Tools -> Port -> select the COM port of the board.
+  4. Click Verify (tick) to compile, then Upload (arrow).
+  5. Open Tools -> Serial Monitor and set baud rate to 9600 to see the output.
+
+Steps (Proteus simulation, if board is not available):
+  1. Install Proteus 8 Professional.
+  2. In Arduino IDE: Sketch -> Export Compiled Binary. Note the .hex file created in the
+     sketch folder (use the one WITHOUT "with_bootloader").
+  3. Proteus -> New Project -> Schematic Capture. Press P and add: ARDUINO UNO (needs the
+     Arduino library for Proteus), LDR, RES (10k and 220 ohm), LED-RED.
+  4. Wire the circuit as per the pin numbers in the code (LDR divider middle point = A0, LED = 9. Change LDR light value while simulation runs).
+  5. Double-click the Arduino Uno -> "Program File" -> browse to the .hex file -> OK.
+  6. Click Play (bottom-left). For serial output add a VIRTUAL TERMINAL (Instruments),
+     connect its RXD to Arduino TX (pin 1) and set baud rate 9600.

@@ -1,5 +1,5 @@
 ==========================================================================================
-SLIP 06
+SLIP 06 - Q.1
 ==========================================================================================
 
 Q.1 Write a Java Program to implement Command pattern to test Remote Control / Write a Java Program to implement Command Design Pattern for Command Interface with execute(). Use this to create variety of commands for LightOnCommand, LightOffCommand, GarageDoorUpCommand, StereoOnWithCDCommand. [13 M]
@@ -91,49 +91,6 @@ public class RemoteControlTest {
 
 ------------------------------------------------------------------------------------------
 
-Q.2 Write a program to get temperature notification using Arduino. [13 M]
-
-#include <DHT.h>
-
-#define DHTPIN 2
-#define DHTTYPE DHT11
-DHT dht(DHTPIN, DHTTYPE);
-
-const int ledPin = 13;
-const float THRESHOLD = 30.0;
-
-void setup() {
-  Serial.begin(9600);
-  pinMode(ledPin, OUTPUT);
-  dht.begin();
-}
-
-void loop() {
-  float temperature = dht.readTemperature();
-
-  if (isnan(temperature)) {
-    Serial.println("Failed to read from DHT sensor!");
-  } else {
-    Serial.print("Temperature: ");
-    Serial.print(temperature);
-    Serial.println(" C");
-
-    if (temperature > THRESHOLD) {
-      Serial.println("ALERT: Temperature is too high!");
-      digitalWrite(ledPin, HIGH);
-    } else {
-      digitalWrite(ledPin, LOW);
-    }
-  }
-  delay(2000);
-}
-
-------------------------------------------------------------------------------------------
-
-==========================================================================================
-HOW TO RUN - SLIP 06
-==========================================================================================
-
 HOW TO RUN Q.1 (Java on Ubuntu)
 
 Install Java (one time only):
@@ -146,40 +103,3 @@ Then:
 
   javac RemoteControlTest.java
   java RemoteControlTest
-
-------------------------------------------------------------------------------------------
-
-HOW TO RUN Q.2 (Arduino Uno)
-
-Hardware / wiring:
-  DHT11 : VCC -> 5V, GND -> GND, DATA -> pin 2 (add 10k pull-up resistor between DATA and VCC
-          if you are using the bare 4-pin sensor; 3-pin modules already have it)
-  LED   : pin 13 (on-board LED) or external LED + 220 ohm resistor to GND
-
-One-time installation (Arduino IDE):
-  1. Download Arduino IDE 2.x from arduino.cc/en/software and install it.
-  2. Connect the Arduino Uno to the PC with a USB cable (install CH340 driver if the
-     port does not show up on a clone board).
-
-  EXTRA - install the DHT library (required, otherwise: "DHT.h: No such file"):
-    Arduino IDE -> Sketch -> Include Library -> Manage Libraries (Ctrl+Shift+I)
-    -> search "DHT sensor library" by Adafruit -> Install (also click "Install all"
-    for the dependency "Adafruit Unified Sensor").
-
-Steps (Arduino IDE, real board):
-  1. Open Arduino IDE -> File -> New Sketch, delete the default code, paste the Q.2 code.
-  2. Tools -> Board -> Arduino AVR Boards -> Arduino Uno.
-  3. Tools -> Port -> select the COM port of the board.
-  4. Click Verify (tick) to compile, then Upload (arrow).
-  5. Open Tools -> Serial Monitor and set baud rate to 9600 to see the output.
-
-Steps (Proteus simulation, if board is not available):
-  1. Install Proteus 8 Professional.
-  2. In Arduino IDE: Sketch -> Export Compiled Binary. Note the .hex file created in the
-     sketch folder (use the one WITHOUT "with_bootloader").
-  3. Proteus -> New Project -> Schematic Capture. Press P and add: ARDUINO UNO (needs the
-     Arduino library for Proteus), DHT11 (needs the DHT11 library for Proteus; if unavailable, test on the real board), LED-RED, RES.
-  4. Wire the circuit as per the pin numbers in the code (DHT11 DATA=2, LED=13. Double-click DHT11 and change its temperature to test the alert).
-  5. Double-click the Arduino Uno -> "Program File" -> browse to the .hex file -> OK.
-  6. Click Play (bottom-left). For serial output add a VIRTUAL TERMINAL (Instruments),
-     connect its RXD to Arduino TX (pin 1) and set baud rate 9600.

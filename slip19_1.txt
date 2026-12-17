@@ -1,5 +1,5 @@
 ==========================================================================================
-SLIP 04
+SLIP 19 - Q.1
 ==========================================================================================
 
 Q.1 Write a Java Program to implement Factory method for Pizza Store with createPizza(), orderPizza(), prepare(), Bake(), cut(), box(). Use this to create variety of pizzas like NyStyleCheesePizza, ChicagoStyleCheesePizza etc. [13 M]
@@ -76,36 +76,6 @@ public class PizzaFactoryDemo {
 
 ------------------------------------------------------------------------------------------
 
-Q.2 Write a program to sense a finger when it is placed on the board using Arduino. [13 M]
-
-const int touchPin = 2;
-const int ledPin   = 13;
-
-void setup() {
-  pinMode(touchPin, INPUT);
-  pinMode(ledPin, OUTPUT);
-  Serial.begin(9600);
-}
-
-void loop() {
-  int touchState = digitalRead(touchPin);
-
-  if (touchState == HIGH) {
-    Serial.println("Finger detected on sensor!");
-    digitalWrite(ledPin, HIGH);
-  } else {
-    Serial.println("No touch detected");
-    digitalWrite(ledPin, LOW);
-  }
-  delay(200);
-}
-
-------------------------------------------------------------------------------------------
-
-==========================================================================================
-HOW TO RUN - SLIP 04
-==========================================================================================
-
 HOW TO RUN Q.1 (Java on Ubuntu)
 
 Install Java (one time only):
@@ -118,34 +88,3 @@ Then:
 
   javac PizzaFactoryDemo.java
   java PizzaFactoryDemo
-
-------------------------------------------------------------------------------------------
-
-HOW TO RUN Q.2 (Arduino Uno)
-
-Hardware / wiring:
-  Touch sensor (TTP223) : VCC -> 5V, GND -> GND, SIG/OUT -> pin 2
-  LED : pin 13 (on-board LED) or external LED + 220 ohm resistor to GND
-
-One-time installation (Arduino IDE):
-  1. Download Arduino IDE 2.x from arduino.cc/en/software and install it.
-  2. Connect the Arduino Uno to the PC with a USB cable (install CH340 driver if the
-     port does not show up on a clone board).
-
-Steps (Arduino IDE, real board):
-  1. Open Arduino IDE -> File -> New Sketch, delete the default code, paste the Q.2 code.
-  2. Tools -> Board -> Arduino AVR Boards -> Arduino Uno.
-  3. Tools -> Port -> select the COM port of the board.
-  4. Click Verify (tick) to compile, then Upload (arrow).
-  5. Open Tools -> Serial Monitor and set baud rate to 9600 to see the output.
-
-Steps (Proteus simulation, if board is not available):
-  1. Install Proteus 8 Professional.
-  2. In Arduino IDE: Sketch -> Export Compiled Binary. Note the .hex file created in the
-     sketch folder (use the one WITHOUT "with_bootloader").
-  3. Proteus -> New Project -> Schematic Capture. Press P and add: ARDUINO UNO (needs the
-     Arduino library for Proteus), a push button or LOGIC STATE to act as the touch sensor (Proteus has no TTP223), LED-RED, RES.
-  4. Wire the circuit as per the pin numbers in the code (sensor output = pin 2, LED = 13. Press the button to simulate a finger touch).
-  5. Double-click the Arduino Uno -> "Program File" -> browse to the .hex file -> OK.
-  6. Click Play (bottom-left). For serial output add a VIRTUAL TERMINAL (Instruments),
-     connect its RXD to Arduino TX (pin 1) and set baud rate 9600.

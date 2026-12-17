@@ -1,48 +1,6 @@
 ==========================================================================================
-SLIP 20
+SLIP 20 - Q.2
 ==========================================================================================
-
-Q.1 Write a Java Program to implement I/O Decorator for converting uppercase letters to lower case letters. [13 M]
-
-import java.io.*;
-
-class LowerCaseInputStream extends FilterInputStream {
-
-    protected LowerCaseInputStream(InputStream in) {
-        super(in);
-    }
-
-    public int read() throws IOException {
-        int c = super.read();
-        return (c == -1 ? c : Character.toLowerCase((char) c));
-    }
-
-    public int read(byte[] b, int offset, int len) throws IOException {
-        int result = super.read(b, offset, len);
-        for (int i = offset; i < offset + result; i++) {
-            b[i] = (byte) Character.toLowerCase((char) b[i]);
-        }
-        return result;
-    }
-}
-
-public class IODecoratorDemo {
-    public static void main(String[] args) throws IOException {
-        int c;
-        try {
-            InputStream in = new LowerCaseInputStream(
-                    new BufferedInputStream(new FileInputStream("test.txt")));
-            while ((c = in.read()) >= 0) {
-                System.out.print((char) c);
-            }
-            in.close();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-}
-
-------------------------------------------------------------------------------------------
 
 Q.2 Write python programs on Pi: a) Read name and print Hello message, b) sum/difference/product/division of two numbers, c) word and character count of a string, d) area of a shape (rectangle, triangle, circle) [13 M]
 
@@ -87,28 +45,6 @@ elif shape == "circle":
 
 else:
     print("Invalid shape entered")
-
-------------------------------------------------------------------------------------------
-
-==========================================================================================
-HOW TO RUN - SLIP 20
-==========================================================================================
-
-HOW TO RUN Q.1 (Java on Ubuntu)
-
-Install Java (one time only):
-  sudo apt update
-  sudo apt install -y default-jdk
-
-Then:
-  nano IODecoratorDemo.java
-  (paste the code, then Ctrl+O, Enter, Ctrl+X)
-
-Before running, create the input file:
-  echo "HELLO WORLD, THIS IS UPPERCASE TEXT" > test.txt
-
-  javac IODecoratorDemo.java
-  java IODecoratorDemo
 
 ------------------------------------------------------------------------------------------
 

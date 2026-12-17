@@ -1,70 +1,6 @@
 ==========================================================================================
-SLIP 17
+SLIP 06 - Q.2
 ==========================================================================================
-
-Q.1 Write a Java Program to implement Abstract Factory Pattern for Shape interface. [13 M]
-
-interface Shape {
-    void draw();
-}
-
-class Circle    implements Shape { public void draw() { System.out.println("Drawing a Circle"); } }
-class Square    implements Shape { public void draw() { System.out.println("Drawing a Square"); } }
-class Rectangle implements Shape { public void draw() { System.out.println("Drawing a Rectangle"); } }
-
-class RoundedCircle    implements Shape { public void draw() { System.out.println("Drawing a Rounded Circle"); } }
-class RoundedSquare    implements Shape { public void draw() { System.out.println("Drawing a Rounded Square"); } }
-class RoundedRectangle implements Shape { public void draw() { System.out.println("Drawing a Rounded Rectangle"); } }
-
-abstract class AbstractFactory {
-    abstract Shape getShape(String shapeType);
-}
-
-class ShapeFactory extends AbstractFactory {
-    Shape getShape(String shapeType) {
-        if (shapeType == null) return null;
-        switch (shapeType.toUpperCase()) {
-            case "CIRCLE":    return new Circle();
-            case "SQUARE":    return new Square();
-            case "RECTANGLE": return new Rectangle();
-            default: return null;
-        }
-    }
-}
-
-class RoundedShapeFactory extends AbstractFactory {
-    Shape getShape(String shapeType) {
-        if (shapeType == null) return null;
-        switch (shapeType.toUpperCase()) {
-            case "CIRCLE":    return new RoundedCircle();
-            case "SQUARE":    return new RoundedSquare();
-            case "RECTANGLE": return new RoundedRectangle();
-            default: return null;
-        }
-    }
-}
-
-class FactoryProducer {
-    public static AbstractFactory getFactory(boolean rounded) {
-        return rounded ? new RoundedShapeFactory() : new ShapeFactory();
-    }
-}
-
-public class AbstractFactoryShapeDemo {
-    public static void main(String[] args) {
-        AbstractFactory normalFactory = FactoryProducer.getFactory(false);
-        normalFactory.getShape("CIRCLE").draw();
-        normalFactory.getShape("RECTANGLE").draw();
-        normalFactory.getShape("SQUARE").draw();
-
-        AbstractFactory roundedFactory = FactoryProducer.getFactory(true);
-        roundedFactory.getShape("CIRCLE").draw();
-        roundedFactory.getShape("RECTANGLE").draw();
-        roundedFactory.getShape("SQUARE").draw();
-    }
-}
-
-------------------------------------------------------------------------------------------
 
 Q.2 Write a program to get temperature notification using Arduino. [13 M]
 
@@ -102,25 +38,6 @@ void loop() {
   }
   delay(2000);
 }
-
-------------------------------------------------------------------------------------------
-
-==========================================================================================
-HOW TO RUN - SLIP 17
-==========================================================================================
-
-HOW TO RUN Q.1 (Java on Ubuntu)
-
-Install Java (one time only):
-  sudo apt update
-  sudo apt install -y default-jdk
-
-Then:
-  nano AbstractFactoryShapeDemo.java
-  (paste the code, then Ctrl+O, Enter, Ctrl+X)
-
-  javac AbstractFactoryShapeDemo.java
-  java AbstractFactoryShapeDemo
 
 ------------------------------------------------------------------------------------------
 

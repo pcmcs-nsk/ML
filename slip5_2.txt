@@ -1,51 +1,6 @@
 ==========================================================================================
-SLIP 05
+SLIP 05 - Q.2
 ==========================================================================================
-
-Q.1 Write a Java Program to implement Adapter pattern for Enumeration iterator [13 M]
-
-import java.util.*;
-
-class EnumerationIterator implements Iterator<Object> {
-    Enumeration<?> enumeration;
-
-    public EnumerationIterator(Enumeration<?> enumeration) {
-        this.enumeration = enumeration;
-    }
-
-    public boolean hasNext() {
-        return enumeration.hasMoreElements();
-    }
-
-    public Object next() {
-        return enumeration.nextElement();
-    }
-
-    public void remove() {
-        throw new UnsupportedOperationException("remove() is not supported by Enumeration");
-    }
-}
-
-public class AdapterEnumerationDemo {
-    public static void main(String[] args) {
-        Vector<String> v = new Vector<>();
-        v.add("Apple");
-        v.add("Banana");
-        v.add("Mango");
-        v.add("Grapes");
-
-        Enumeration<String> e = v.elements();
-        Iterator<Object> iterator = new EnumerationIterator(e);
-
-        System.out.println("Iterating Vector elements using Iterator interface"
-                + " (adapted from Enumeration):");
-        while (iterator.hasNext()) {
-            System.out.println(iterator.next());
-        }
-    }
-}
-
-------------------------------------------------------------------------------------------
 
 Q.2 Write a program to connect with the available Wi-Fi using Arduino. [13 M]
 
@@ -76,25 +31,6 @@ void setup() {
 
 void loop() {
 }
-
-------------------------------------------------------------------------------------------
-
-==========================================================================================
-HOW TO RUN - SLIP 05
-==========================================================================================
-
-HOW TO RUN Q.1 (Java on Ubuntu)
-
-Install Java (one time only):
-  sudo apt update
-  sudo apt install -y default-jdk
-
-Then:
-  nano AdapterEnumerationDemo.java
-  (paste the code, then Ctrl+O, Enter, Ctrl+X)
-
-  javac AdapterEnumerationDemo.java
-  java AdapterEnumerationDemo
 
 ------------------------------------------------------------------------------------------
 

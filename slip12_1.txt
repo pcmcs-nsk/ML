@@ -1,0 +1,67 @@
+==========================================================================================
+SLIP 12 - Q.1
+==========================================================================================
+
+Q.1 Write a Java Program to implement Decorator Pattern for interface Car to define the assemble() method and then decorate it to Sports car and Luxury Car [13 M]
+
+interface Car {
+    void assemble();
+}
+
+class BasicCar implements Car {
+    public void assemble() {
+        System.out.print("Basic Car");
+    }
+}
+
+abstract class CarDecorator implements Car {
+    protected Car car;
+    public CarDecorator(Car car) { this.car = car; }
+    public void assemble() { car.assemble(); }
+}
+
+class SportsCar extends CarDecorator {
+    public SportsCar(Car car) { super(car); }
+    public void assemble() {
+        super.assemble();
+        System.out.print(" + Adding features of Sports Car");
+    }
+}
+
+class LuxuryCar extends CarDecorator {
+    public LuxuryCar(Car car) { super(car); }
+    public void assemble() {
+        super.assemble();
+        System.out.print(" + Adding features of Luxury Car");
+    }
+}
+
+public class DecoratorCarDemo {
+    public static void main(String[] args) {
+        Car sportsCar = new SportsCar(new BasicCar());
+        sportsCar.assemble();
+        System.out.println();
+
+        Car luxuryCar = new LuxuryCar(new BasicCar());
+        luxuryCar.assemble();
+        System.out.println();
+
+        Car sportsLuxuryCar = new SportsCar(new LuxuryCar(new BasicCar()));
+        sportsLuxuryCar.assemble();
+    }
+}
+
+------------------------------------------------------------------------------------------
+
+HOW TO RUN Q.1 (Java on Ubuntu)
+
+Install Java (one time only):
+  sudo apt update
+  sudo apt install -y default-jdk
+
+Then:
+  nano DecoratorCarDemo.java
+  (paste the code, then Ctrl+O, Enter, Ctrl+X)
+
+  javac DecoratorCarDemo.java
+  java DecoratorCarDemo

@@ -1,49 +1,6 @@
 ==========================================================================================
-SLIP 02
+SLIP 13 - Q.2
 ==========================================================================================
-
-Q.1 Write a Java Program to implement Singleton pattern for multithreading [13 M]
-
-class Singleton {
-    private static volatile Singleton instance;
-
-    private Singleton() {
-        System.out.println("Singleton instance created by thread: "
-                + Thread.currentThread().getName());
-    }
-
-    public static Singleton getInstance() {
-        if (instance == null) {
-            synchronized (Singleton.class) {
-                if (instance == null) {
-                    instance = new Singleton();
-                }
-            }
-        }
-        return instance;
-    }
-}
-
-class MyThread extends Thread {
-    public void run() {
-        Singleton s = Singleton.getInstance();
-        System.out.println(Thread.currentThread().getName()
-                + " got instance with hashcode: " + s.hashCode());
-    }
-}
-
-public class SingletonMultithreadDemo {
-    public static void main(String[] args) {
-        MyThread t1 = new MyThread();
-        MyThread t2 = new MyThread();
-        MyThread t3 = new MyThread();
-        t1.start();
-        t2.start();
-        t3.start();
-    }
-}
-
-------------------------------------------------------------------------------------------
 
 Q.2 Write a program to measure the distance using ultrasonic sensor and make LED blink using Arduino. [13 M]
 
@@ -80,25 +37,6 @@ void loop() {
   digitalWrite(ledPin, LOW);
   delay(200);
 }
-
-------------------------------------------------------------------------------------------
-
-==========================================================================================
-HOW TO RUN - SLIP 02
-==========================================================================================
-
-HOW TO RUN Q.1 (Java on Ubuntu)
-
-Install Java (one time only):
-  sudo apt update
-  sudo apt install -y default-jdk
-
-Then:
-  nano SingletonMultithreadDemo.java
-  (paste the code, then Ctrl+O, Enter, Ctrl+X)
-
-  javac SingletonMultithreadDemo.java
-  java SingletonMultithreadDemo
 
 ------------------------------------------------------------------------------------------
 

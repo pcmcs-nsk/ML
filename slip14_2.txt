@@ -1,0 +1,58 @@
+==========================================================================================
+SLIP 14 - Q.2
+==========================================================================================
+
+Q.2 Write a program to detect the vibration of an object with sensor using Arduino. [13 M]
+
+const int sensorPin = 2;
+const int ledPin    = 13;
+
+void setup() {
+  pinMode(sensorPin, INPUT);
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int state = digitalRead(sensorPin);
+
+  if (state == HIGH) {
+    Serial.println("Vibration Detected!");
+    digitalWrite(ledPin, HIGH);
+  } else {
+    Serial.println("No Vibration");
+    digitalWrite(ledPin, LOW);
+  }
+  delay(200);
+}
+
+------------------------------------------------------------------------------------------
+
+HOW TO RUN Q.2 (Arduino Uno)
+
+Hardware / wiring:
+  Vibration sensor module (SW-420) : VCC -> 5V, GND -> GND, DO -> pin 2
+  LED : pin 13 (on-board LED) or external LED + 220 ohm resistor to GND
+
+One-time installation (Arduino IDE):
+  1. Download Arduino IDE 2.x from arduino.cc/en/software and install it.
+  2. Connect the Arduino Uno to the PC with a USB cable (install CH340 driver if the
+     port does not show up on a clone board).
+
+Steps (Arduino IDE, real board):
+  1. Open Arduino IDE -> File -> New Sketch, delete the default code, paste the Q.2 code.
+  2. Tools -> Board -> Arduino AVR Boards -> Arduino Uno.
+  3. Tools -> Port -> select the COM port of the board.
+  4. Click Verify (tick) to compile, then Upload (arrow).
+  5. Open Tools -> Serial Monitor and set baud rate to 9600 to see the output.
+
+Steps (Proteus simulation, if board is not available):
+  1. Install Proteus 8 Professional.
+  2. In Arduino IDE: Sketch -> Export Compiled Binary. Note the .hex file created in the
+     sketch folder (use the one WITHOUT "with_bootloader").
+  3. Proteus -> New Project -> Schematic Capture. Press P and add: ARDUINO UNO (needs the
+     Arduino library for Proteus), a push button or LOGIC STATE to act as the vibration sensor (Proteus has no vibration sensor), LED-RED, RES.
+  4. Wire the circuit as per the pin numbers in the code (sensor output = pin 2, LED = 13. Press/toggle the button to simulate vibration).
+  5. Double-click the Arduino Uno -> "Program File" -> browse to the .hex file -> OK.
+  6. Click Play (bottom-left). For serial output add a VIRTUAL TERMINAL (Instruments),
+     connect its RXD to Arduino TX (pin 1) and set baud rate 9600.
