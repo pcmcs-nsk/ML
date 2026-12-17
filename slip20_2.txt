@@ -69,3 +69,42 @@ Steps (Thonny):
      Options -> Interpreter).
 
 Alternative (terminal on Pi):   python3 slip20.py
+
+------------------------------------------------------------------------------------------
+
+VIVA EXPLANATION Q.20.2
+
+What the program does:
+  It is a set of simple Python programs for the Raspberry Pi. They greet the user, do
+  basic arithmetic, count words and characters, and find the area of a shape.
+
+How it works (step by step):
+  1. Part a: input("Enter your name: ") reads the name and print() shows "Hello, name!".
+  2. Part b: two numbers are read with float(input(...)) into a and b; it prints a + b,
+     a - b and a * b.
+  3. Division is done only if b != 0; otherwise it prints "undefined (division by zero)".
+  4. Part c: text.split() makes a list of words, and len(words) gives the word count;
+     len(text) gives the character count (spaces included).
+  5. Part d: import math, then the shape is read and cleaned using strip().lower().
+  6. An if/elif/else chain picks the formula: rectangle = length * width, triangle =
+     0.5 * base * height, circle = math.pi * radius * radius.
+  7. Any other shape name prints "Invalid shape entered".
+
+Key concepts to mention:
+  - input() always returns a string, so float() is used to convert it to a number.
+  - Conditional statements (if/elif/else) are used for choosing the shape and the
+    zero check.
+  - split() breaks a string on whitespace; len() gives the length.
+  - The math module provides the constant pi.
+  - Python 3 and the Thonny IDE come pre-installed on Raspberry Pi OS.
+
+Likely viva questions:
+  Q: Why do we use float() with input()?
+  A: input() returns text, and float() converts it so we can calculate with it.
+  Q: Why check b != 0?
+  A: Dividing by zero raises a ZeroDivisionError and would crash the program.
+  Q: How is the word count found?
+  A: split() divides the string at spaces into a list, and len() counts the items.
+  Q: What does strip().lower() do?
+  A: strip() removes extra spaces at the ends and lower() makes the text lower case, so
+     "Circle " also matches.

@@ -56,3 +56,36 @@ Steps (Proteus simulation, if board is not available):
   5. Double-click the Arduino Uno -> "Program File" -> browse to the .hex file -> OK.
   6. Click Play (bottom-left). For serial output add a VIRTUAL TERMINAL (Instruments),
      connect its RXD to Arduino TX (pin 1) and set baud rate 9600.
+
+------------------------------------------------------------------------------------------
+
+VIVA EXPLANATION Q.2
+
+What the program does:
+  It senses whether a finger is touching a touch sensor connected to the Arduino. When touched,
+  it turns the LED on and prints a message on the Serial Monitor; otherwise the LED is off.
+
+How it works (step by step):
+  1. touchPin is set to 2 (sensor output) and ledPin to 13 (LED).
+  2. In setup(), pinMode(touchPin, INPUT) and pinMode(ledPin, OUTPUT) set the pin directions.
+  3. Serial.begin(9600) starts serial communication at 9600 baud.
+  4. In loop(), digitalRead(touchPin) is stored in touchState.
+  5. If touchState is HIGH, it prints "Finger detected on sensor!" and sets the LED HIGH.
+  6. Else it prints "No touch detected" and sets the LED LOW.
+  7. delay(200) waits 200 ms before the next reading.
+
+Key concepts to mention:
+  - Capacitive touch sensor (TTP223): gives a digital HIGH when a finger touches the pad.
+  - Digital input: digitalRead returns HIGH or LOW.
+  - Digital output: digitalWrite drives the LED.
+  - Serial Monitor: used to see messages from the board at 9600 baud.
+
+Likely viva questions:
+  Q: How does a touch sensor detect a finger?
+  A: It senses the small change in capacitance caused by the finger and outputs HIGH.
+  Q: Why is pinMode used?
+  A: To tell the Arduino whether a pin is an input or an output.
+  Q: What are setup() and loop()?
+  A: setup() runs once at start; loop() repeats forever.
+  Q: What does delay(200) do?
+  A: It pauses the program for 200 milliseconds so readings are not too fast.

@@ -69,3 +69,38 @@ Steps (Proteus simulation, if board is not available):
   5. Double-click the Arduino Uno -> "Program File" -> browse to the .hex file -> OK.
   6. Click Play (bottom-left). For serial output add a VIRTUAL TERMINAL (Instruments),
      connect its RXD to Arduino TX (pin 1) and set baud rate 9600.
+
+------------------------------------------------------------------------------------------
+
+VIVA EXPLANATION Q.2
+
+What the program does:
+  It measures distance with an HC-SR04 ultrasonic sensor and prints it in cm on the Serial
+  Monitor. It also blinks an LED on pin 13 continuously.
+
+How it works (step by step):
+  1. trigPin = 9, echoPin = 10 and ledPin = 13 are defined as constants.
+  2. In setup(), trigPin and ledPin are OUTPUT, echoPin is INPUT, Serial.begin(9600).
+  3. In loop(), trigPin is set LOW for 2 microseconds, then HIGH for 10 microseconds, then
+     LOW. This sends the ultrasonic pulse.
+  4. duration = pulseIn(echoPin, HIGH) measures the time the echo pin stays HIGH.
+  5. distance = duration * 0.034 / 2 converts time to cm (sound speed 0.034 cm/us, divided
+     by 2 as the sound goes and returns).
+  6. Serial.print shows "Distance: <value> cm".
+  7. The LED is turned HIGH for 200 ms and LOW for 200 ms, which makes it blink.
+
+Key concepts to mention:
+  - HC-SR04: sends 40 kHz sound waves and times the echo to find distance.
+  - Trigger and Echo pins: trigger starts the pulse, echo returns the pulse width.
+  - pulseIn(): measures the length of a HIGH or LOW pulse in microseconds.
+  - Formula: distance = (time x speed of sound) / 2.
+
+Likely viva questions:
+  Q: Why divide by 2?
+  A: The measured time covers going to the object and coming back.
+  Q: Why 0.034?
+  A: Speed of sound is about 340 m/s, which is 0.034 cm per microsecond.
+  Q: What does pulseIn() return?
+  A: The pulse length in microseconds.
+  Q: Why a 220 ohm resistor with the LED?
+  A: To limit current and protect the LED.

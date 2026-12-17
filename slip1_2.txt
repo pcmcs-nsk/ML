@@ -71,3 +71,37 @@ Steps:
 Wokwi alternative (no hardware): wokwi.com -> New Project -> ESP32 -> paste the code ->
 click the green Play button. Wokwi provides a test network named "Wokwi-GUEST".
 Expected output: list of networks with name, signal strength (dBm) and Open/Encrypted.
+
+------------------------------------------------------------------------------------------
+
+VIVA EXPLANATION Q.2
+
+What the program does:
+  It scans for nearby Wi-Fi networks using an ESP32 board and prints them on the Serial
+  Monitor. For each network it shows the name, signal strength and Open or Encrypted.
+
+How it works (step by step):
+  1. #include <WiFi.h> brings in the ESP32 Wi-Fi library.
+  2. In setup(), Serial.begin(115200) starts serial communication at 115200 baud.
+  3. WiFi.mode(WIFI_STA) sets station mode and WiFi.disconnect() drops any old connection.
+  4. In loop(), WiFi.scanNetworks() scans and returns the number of networks in n.
+  5. If n == 0 it prints "No networks found"; otherwise it prints the count.
+  6. A for loop prints WiFi.SSID(i) (name), WiFi.RSSI(i) (signal in dBm) and checks
+     WiFi.encryptionType(i) == WIFI_AUTH_OPEN to print Open or Encrypted.
+  7. delay(5000) waits 5 seconds and then the scan repeats.
+
+Key concepts to mention:
+  - ESP32: a microcontroller with built-in Wi-Fi (Arduino Uno has none).
+  - Station mode (WIFI_STA): the device acts as a client, not an access point.
+  - SSID: the network name. RSSI: received signal strength in dBm (closer to 0 is stronger).
+  - Serial Monitor: used to see output; baud rate must match 115200.
+
+Likely viva questions:
+  Q: Why can this not run on Arduino Uno?
+  A: Uno has no Wi-Fi hardware and no WiFi.h with WIFI_AUTH_OPEN; ESP32 has them.
+  Q: What does WiFi.scanNetworks() return?
+  A: The number of networks found.
+  Q: What is RSSI?
+  A: Received Signal Strength Indicator in dBm; for example -40 is stronger than -80.
+  Q: Why WiFi.disconnect() in setup?
+  A: To start from a clean state with no existing connection before scanning.

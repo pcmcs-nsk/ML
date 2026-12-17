@@ -88,3 +88,42 @@ Then:
 
   javac PizzaFactoryDemo.java
   java PizzaFactoryDemo
+
+------------------------------------------------------------------------------------------
+
+VIVA EXPLANATION Q.19.1
+
+What the program does:
+  It implements the Factory Method pattern for a pizza store. Each store (New York or
+  Chicago) decides which pizza object to create, while the ordering steps stay the same.
+
+How it works (step by step):
+  1. Pizza is an abstract class with a name, an abstract prepare(), and bake(), cut(),
+     box() methods that print the steps.
+  2. NYStyleCheesePizza and ChicagoStyleCheesePizza extend Pizza and set the name and
+     their own prepare(); the Chicago one also overrides cut() to cut square slices.
+  3. PizzaStore is an abstract class with the abstract factory method createPizza(type).
+  4. orderPizza(type) calls createPizza(), then prepare(), bake(), cut() and box().
+  5. NYPizzaStore and ChicagoPizzaStore override createPizza() and return
+     new NYStyleCheesePizza() or new ChicagoStyleCheesePizza() for type "cheese".
+  6. main() creates both stores and calls orderPizza("cheese") on each; the output differs
+     because each store creates a different pizza.
+
+Key concepts to mention:
+  - Factory Method pattern: a method in the base class that subclasses override to decide
+    which object to create.
+  - Creator = PizzaStore, Product = Pizza, Concrete creators = NY and Chicago stores.
+  - orderPizza() works only with the Pizza type, never with concrete classes.
+  - Follows the Dependency Inversion principle and the open/closed principle.
+  - Polymorphism: bake(), cut() and prepare() run the subclass version.
+
+Likely viva questions:
+  Q: What is the factory method here?
+  A: createPizza() in PizzaStore, implemented by each concrete store.
+  Q: Difference between Simple Factory and Factory Method?
+  A: Simple Factory is one class with a creation method; Factory Method lets subclasses
+     decide which object to create.
+  Q: How would you add a new style, like California?
+  A: Add a new Pizza subclass and a new PizzaStore subclass; existing code is unchanged.
+  Q: Why is orderPizza() not overridden?
+  A: It holds the common ordering process, and only the creation step varies.

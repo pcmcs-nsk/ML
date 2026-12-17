@@ -59,3 +59,44 @@ Before running, create the input file:
 
   javac IODecoratorDemo.java
   java IODecoratorDemo
+
+------------------------------------------------------------------------------------------
+
+VIVA EXPLANATION Q.20.1
+
+What the program does:
+  It uses the Decorator pattern with Java I/O to read a file and convert all uppercase
+  letters to lowercase while reading. The text from test.txt is printed in lower case.
+
+How it works (step by step):
+  1. LowerCaseInputStream extends FilterInputStream, which is the decorator base class
+     for input streams.
+  2. Its constructor takes an InputStream and passes it to super(in) (the wrapped stream).
+  3. The overridden read() calls super.read() and returns Character.toLowerCase of the
+     byte, unless it is -1 (end of file).
+  4. The overridden read(byte[], offset, len) reads a block and then lower-cases each byte
+     in the buffer using a for loop.
+  5. In main(), a FileInputStream("test.txt") is wrapped in a BufferedInputStream, which
+     is wrapped in LowerCaseInputStream.
+  6. A while loop calls in.read() until it returns a negative value and prints each
+     character; then in.close() is called.
+  7. The try/catch handles IOException, for example when test.txt is missing.
+
+Key concepts to mention:
+  - Decorator pattern: adds new behaviour to an object dynamically by wrapping it,
+    without changing its class.
+  - The decorator is-a InputStream and has-a InputStream (composition).
+  - Decorators can be stacked: FileInputStream, BufferedInputStream, then LowerCase.
+  - FilterInputStream is the abstract decorator; BufferedInputStream is also a decorator.
+  - It follows the open/closed principle.
+
+Likely viva questions:
+  Q: Which class is the concrete component and which are decorators?
+  A: FileInputStream is the component; BufferedInputStream and LowerCaseInputStream are
+     decorators.
+  Q: Why extend FilterInputStream?
+  A: It already holds the wrapped stream and forwards all calls, so we override only read().
+  Q: Why do we override both read() methods?
+  A: One reads a single byte and the other reads a buffer; both must convert to lower case.
+  Q: Decorator versus inheritance?
+  A: Decorator adds behaviour at run time by wrapping; inheritance fixes it at compile time.

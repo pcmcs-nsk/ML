@@ -67,3 +67,37 @@ Steps:
 Wokwi alternative (no hardware): use  ssid = "Wokwi-GUEST"  and  password = ""
 (empty string) in the code, then click Play. Expected output: "WiFi connected successfully!"
 followed by the IP address.
+
+------------------------------------------------------------------------------------------
+
+VIVA EXPLANATION Q.2
+
+What the program does:
+  It connects an ESP32 board to a Wi-Fi network and prints the connection progress and the
+  IP address on the Serial Monitor.
+
+How it works (step by step):
+  1. #include <WiFi.h> brings in the ESP32 Wi-Fi library.
+  2. The constants ssid and password hold the network name and password.
+  3. In setup(), Serial.begin(115200) starts serial output and delay(1000) lets it settle.
+  4. It prints "Connecting to" followed by the ssid.
+  5. WiFi.begin(ssid, password) starts the connection.
+  6. A while loop checks WiFi.status() != WL_CONNECTED, waiting 500 ms and printing a dot.
+  7. Once connected, it prints "WiFi connected successfully!" and WiFi.localIP().
+  8. loop() is empty because the connection only needs to be done once.
+
+Key concepts to mention:
+  - ESP32 has built-in Wi-Fi, so no extra Wi-Fi shield is needed (Arduino Uno cannot run this).
+  - SSID is the Wi-Fi network name; password is its key.
+  - WiFi.status() and WL_CONNECTED tell us if the connection is established.
+  - The IP address is given to the board by the router (DHCP).
+
+Likely viva questions:
+  Q: Why use ESP32 instead of Arduino Uno?
+  A: ESP32 has built-in Wi-Fi and Bluetooth; the Uno does not.
+  Q: What is SSID?
+  A: The name of the Wi-Fi network.
+  Q: Why is the baud rate 115200?
+  A: It is the usual ESP32 speed; the Serial Monitor must be set to the same value.
+  Q: Which Wi-Fi band does ESP32 support?
+  A: Only 2.4 GHz.

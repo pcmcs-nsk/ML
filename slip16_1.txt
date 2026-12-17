@@ -79,3 +79,38 @@ Then:
   java NumberConversionObserverDemo
 
 NOTE: the program asks for a decimal number - type it and press Enter.
+
+------------------------------------------------------------------------------------------
+
+VIVA EXPLANATION Q.1
+
+What the program does:
+  It uses the Observer pattern to convert a decimal number into binary, octal and hexadecimal.
+  Whenever a new number is entered, all three displays update automatically.
+
+How it works (step by step):
+  1. NumberData extends Observable (the subject) and stores an int number.
+  2. setNumber() saves the value, then calls setChanged() and notifyObservers().
+  3. BinaryDisplay, OctalDisplay and HexaDisplay implement Observer and define update().
+  4. In update(), each one casts the Observable to NumberData and calls getNumber().
+  5. They print using Integer.toBinaryString, Integer.toOctalString and Integer.toHexString
+     (made uppercase).
+  6. In main(), the three observers are registered using addObserver().
+  7. A Scanner reads numbers in a while loop; each number goes to numberData.setNumber(num)
+     until the user enters -1.
+
+Key concepts to mention:
+  - Observer pattern: a behavioural pattern with a one-to-many dependency between objects.
+  - Subject (Observable) and observers (Observer): observers are notified on state change.
+  - setChanged() marks the subject as changed; without it notifyObservers() does nothing.
+  - Java Observable/Observer are deprecated, hence @SuppressWarnings("deprecation").
+
+Likely viva questions:
+  Q: What is the Observer pattern?
+  A: When one object changes state, all objects depending on it are notified and updated.
+  Q: Who is the subject and who are the observers here?
+  A: NumberData is the subject; the Binary, Octal and Hexa display classes are the observers.
+  Q: Why call setChanged()?
+  A: It flags the change; notifyObservers() only notifies if the flag is set.
+  Q: Give a real-life example of Observer.
+  A: YouTube subscribers getting notified when a channel uploads a video.

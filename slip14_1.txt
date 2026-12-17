@@ -103,3 +103,41 @@ Then:
 
   javac RemoteControlTest.java
   java RemoteControlTest
+
+------------------------------------------------------------------------------------------
+
+VIVA EXPLANATION Q.1
+
+What the program does:
+  It implements the Command pattern for a remote control. Each button is linked to a command
+  object that turns on a light, opens the garage door, or starts the stereo with a CD.
+
+How it works (step by step):
+  1. interface Command has one method, execute().
+  2. Light, GarageDoor and Stereo are the receivers that do the real work (on, off, up,
+     down, setCD, setVolume).
+  3. LightOnCommand, LightOffCommand, GarageDoorUpCommand and StereoOnWithCDCommand
+     implement Command and hold a receiver passed in the constructor.
+  4. Their execute() calls the receiver; StereoOnWithCDCommand calls stereo.on(),
+     stereo.setCD() and stereo.setVolume(11).
+  5. RemoteControl (the invoker) has a Command[] onCommands array of 4 slots.
+  6. setCommand(slot, command) stores a command, and buttonWasPushed(slot) calls
+     onCommands[slot].execute().
+  7. In main(), four commands are loaded into slots 0 to 3, then buttons 0, 2, 3, 1 are
+     pushed, printing the matching messages.
+
+Key concepts to mention:
+  - Command pattern: wraps a request as an object, so sender and receiver are decoupled.
+  - Roles: Command, ConcreteCommand, Receiver, Invoker (RemoteControl) and Client (main).
+  - The remote does not know what the device does; it only calls execute().
+  - Easy to add new commands, and it can support undo or queues.
+
+Likely viva questions:
+  Q: Which class is the invoker and which are receivers?
+  A: RemoteControl is the invoker; Light, GarageDoor and Stereo are receivers.
+  Q: What is the benefit of the Command pattern?
+  A: It decouples the object that asks for an action from the object that performs it.
+  Q: How would you add undo?
+  A: Add an undo() method to Command and have each command do the reverse action.
+  Q: What type of pattern is it?
+  A: A behavioural design pattern.

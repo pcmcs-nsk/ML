@@ -71,3 +71,39 @@ Steps:
 Wokwi alternative (no hardware): wokwi.com -> New Project -> ESP32 -> paste the code ->
 click the green Play button. Wokwi provides a test network named "Wokwi-GUEST".
 Expected output: list of networks with name, signal strength (dBm) and Open/Encrypted.
+
+------------------------------------------------------------------------------------------
+
+VIVA EXPLANATION Q.2
+
+What the program does:
+  It scans for nearby Wi-Fi networks using an ESP32 board. Every 5 seconds it prints how
+  many networks were found, with each name (SSID), signal strength and Open/Encrypted.
+
+How it works (step by step):
+  1. #include <WiFi.h> brings in the ESP32 Wi-Fi library.
+  2. In setup(), Serial.begin(115200) starts serial communication at 115200 baud.
+  3. WiFi.mode(WIFI_STA) puts the ESP32 in station (client) mode.
+  4. WiFi.disconnect() makes sure it is not connected to any old network, then a delay.
+  5. In loop(), WiFi.scanNetworks() scans and returns the count n.
+  6. If n == 0 it prints "No networks found".
+  7. Otherwise a for loop prints WiFi.SSID(i), WiFi.RSSI(i) in dBm, and checks
+     WiFi.encryptionType(i) == WIFI_AUTH_OPEN to print "Open" or "Encrypted".
+  8. delay(5000) waits 5 seconds and the scan repeats.
+
+Key concepts to mention:
+  - ESP32: microcontroller with built-in Wi-Fi and Bluetooth (Arduino Uno has no Wi-Fi).
+  - Station mode (WIFI_STA): the device acts as a client, like a phone looking for Wi-Fi.
+  - SSID: the name of a Wi-Fi network.
+  - RSSI: received signal strength in dBm; closer to 0 means a stronger signal.
+  - Serial Monitor is used to see the output.
+
+Likely viva questions:
+  Q: Why can this not run on Arduino Uno?
+  A: Uno has no Wi-Fi hardware and no WiFi.h with WIFI_AUTH_OPEN; ESP32 has both.
+  Q: What does RSSI mean?
+  A: Received Signal Strength Indicator; for example -40 dBm is strong, -90 dBm is weak.
+  Q: What does WiFi.scanNetworks() return?
+  A: The number of networks found.
+  Q: Why is the baud rate 115200?
+  A: It is the usual ESP32 speed; the Serial Monitor must be set to the same value.

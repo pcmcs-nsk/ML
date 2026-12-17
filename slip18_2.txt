@@ -56,3 +56,40 @@ Steps (Proteus simulation, if board is not available):
   5. Double-click the Arduino Uno -> "Program File" -> browse to the .hex file -> OK.
   6. Click Play (bottom-left). For serial output add a VIRTUAL TERMINAL (Instruments),
      connect its RXD to Arduino TX (pin 1) and set baud rate 9600.
+
+------------------------------------------------------------------------------------------
+
+VIVA EXPLANATION Q.18.2
+
+What the program does:
+  It reads the light level from an LDR (light dependent resistor) and changes the LED
+  brightness using PWM. In this program, the darker it is, the brighter the LED glows.
+
+How it works (step by step):
+  1. ldrPin is A0 (analog input) and ledPin is 9 (a PWM pin marked ~).
+  2. In setup(), pinMode(ledPin, OUTPUT) sets the LED pin and Serial.begin(9600) starts
+     the serial monitor.
+  3. In loop(), analogRead(ldrPin) reads the LDR voltage as a value from 0 to 1023.
+  4. map(ldrValue, 0, 1023, 255, 0) converts it to a brightness from 255 down to 0, so
+     the scale is reversed (more light gives a dimmer LED).
+  5. analogWrite(ledPin, brightness) sends a PWM signal to set the LED intensity.
+  6. The LDR value and brightness are printed with Serial.print / Serial.println.
+  7. delay(200) waits 200 ms and the loop repeats.
+
+Key concepts to mention:
+  - LDR: its resistance falls when light increases; used in a voltage divider with 10k.
+  - ADC: Arduino Uno has a 10-bit ADC, so analogRead gives 0 to 1023.
+  - PWM: analogWrite gives 0 to 255 duty cycle to dim the LED; only on ~ pins.
+  - map() rescales a value from one range to another.
+  - A 220 ohm resistor protects the LED from too much current.
+
+Likely viva questions:
+  Q: Why is pin 9 used for the LED?
+  A: analogWrite needs a PWM pin, and pin 9 is a PWM pin on the Uno.
+  Q: Why does the map() use 255 to 0?
+  A: To reverse it, so low light gives a high brightness (like a night lamp).
+  Q: How would you make the LED brighter in bright light?
+  A: Change the map to map(ldrValue, 0, 1023, 0, 255).
+  Q: What is PWM?
+  A: Pulse Width Modulation switches the pin on and off fast; the on-time ratio sets the
+     average voltage and so the brightness.

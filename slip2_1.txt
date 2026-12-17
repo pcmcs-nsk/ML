@@ -57,3 +57,38 @@ Then:
 
   javac SingletonMultithreadDemo.java
   java SingletonMultithreadDemo
+
+------------------------------------------------------------------------------------------
+
+VIVA EXPLANATION Q.1
+
+What the program does:
+  It implements a thread-safe Singleton, so only one object of Singleton is ever created
+  even when many threads ask for it at the same time. Three threads print the same hashcode.
+
+How it works (step by step):
+  1. Singleton has a private static volatile field "instance" and a private constructor.
+  2. The private constructor stops other classes from using new Singleton().
+  3. getInstance() first checks if (instance == null) without a lock for speed.
+  4. If null, it enters synchronized (Singleton.class) so only one thread goes in at a time.
+  5. Inside, it checks instance == null again and only then does instance = new Singleton().
+  6. MyThread extends Thread; its run() calls Singleton.getInstance() and prints the name
+     and hashCode.
+  7. main() of SingletonMultithreadDemo creates t1, t2, t3 and starts them.
+  8. The constructor message prints only once and all threads show the same hashcode.
+
+Key concepts to mention:
+  - Singleton pattern: one class has only one instance with a global access point.
+  - Double-checked locking: check, lock, check again, to reduce synchronization cost.
+  - volatile: makes sure all threads see the latest value and stops instruction reordering.
+  - synchronized block: allows only one thread at a time into the critical section.
+
+Likely viva questions:
+  Q: Why is the constructor private?
+  A: So no one outside can create more objects; only getInstance() creates it.
+  Q: Why check null twice?
+  A: First check avoids locking every time; second check stops two threads creating two.
+  Q: Why volatile?
+  A: To make the instance visible to all threads and prevent half-built object access.
+  Q: How do you prove only one object exists?
+  A: All threads print the same hashCode and the constructor message appears once.

@@ -103,3 +103,38 @@ Then:
 
   javac RemoteControlTest.java
   java RemoteControlTest
+
+------------------------------------------------------------------------------------------
+
+VIVA EXPLANATION Q.1
+
+What the program does:
+  It is a remote control built with the Command pattern. Each button of the remote is linked
+  to a command object, and pressing the button runs that command without the remote knowing
+  the details of the device.
+
+How it works (step by step):
+  1. Command is an interface with one method, execute().
+  2. Light, GarageDoor and Stereo are receiver classes that do the real work (on, off, up...).
+  3. LightOnCommand, LightOffCommand, GarageDoorUpCommand and StereoOnWithCDCommand implement
+     Command. Each one keeps a receiver and calls it inside execute().
+  4. StereoOnWithCDCommand does three things: stereo.on(), setCD(), setVolume(11).
+  5. RemoteControl is the invoker. It has a Command[] onCommands array of size 4.
+  6. setCommand(slot, command) stores a command, and buttonWasPushed(slot) calls execute().
+  7. In main(), four commands are loaded into slots 0 to 3, then buttons 0, 2, 3, 1 are pushed.
+
+Key concepts to mention:
+  - Command pattern: wraps a request as an object, so request and execution are separated.
+  - Invoker (RemoteControl), Command (interface), Concrete Commands, Receiver (Light etc.).
+  - Decoupling: the remote does not know what a Light or Stereo is.
+  - A command can do many actions (macro), like StereoOnWithCDCommand.
+
+Likely viva questions:
+  Q: What is the Command pattern?
+  A: It turns a request into an object so it can be stored, passed around and executed later.
+  Q: Who is the invoker and who is the receiver?
+  A: RemoteControl is the invoker. Light, GarageDoor and Stereo are receivers.
+  Q: How do you add a new device?
+  A: Write a new command class implementing Command. The remote needs no change.
+  Q: Where is the Command pattern used in real life?
+  A: Undo/redo, menu items, job queues, and logging of operations.

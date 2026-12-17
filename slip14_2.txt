@@ -56,3 +56,35 @@ Steps (Proteus simulation, if board is not available):
   5. Double-click the Arduino Uno -> "Program File" -> browse to the .hex file -> OK.
   6. Click Play (bottom-left). For serial output add a VIRTUAL TERMINAL (Instruments),
      connect its RXD to Arduino TX (pin 1) and set baud rate 9600.
+
+------------------------------------------------------------------------------------------
+
+VIVA EXPLANATION Q.2
+
+What the program does:
+  It reads a vibration sensor module and shows on the Serial Monitor whether vibration is
+  detected. It also turns an LED on when vibration is present and off when it is not.
+
+How it works (step by step):
+  1. sensorPin = 2 (sensor DO output) and ledPin = 13 are declared as constants.
+  2. In setup(), sensorPin is INPUT, ledPin is OUTPUT and Serial.begin(9600) starts serial.
+  3. In loop(), digitalRead(sensorPin) stores the sensor value in the variable state.
+  4. If state == HIGH, it prints "Vibration Detected!" and digitalWrite(ledPin, HIGH).
+  5. Else it prints "No Vibration" and digitalWrite(ledPin, LOW).
+  6. delay(200) waits 200 ms, then loop() repeats.
+
+Key concepts to mention:
+  - Vibration sensor (SW-420): gives a digital HIGH/LOW signal when it is shaken or hit.
+  - digitalRead() reads a HIGH or LOW input; digitalWrite() controls the LED output.
+  - Serial Monitor at 9600 baud is used to display the result.
+  - The sensor module has a potentiometer to adjust its sensitivity.
+
+Likely viva questions:
+  Q: Is the sensor analog or digital here?
+  A: Digital - we use the DO pin with digitalRead on pin 2.
+  Q: How can you change the sensitivity?
+  A: Turn the small potentiometer on the SW-420 module.
+  Q: Which pin is the LED on?
+  A: Pin 13, which is also the on-board LED of Arduino Uno.
+  Q: Why delay(200)?
+  A: To avoid flooding the Serial Monitor and to give a stable reading interval.

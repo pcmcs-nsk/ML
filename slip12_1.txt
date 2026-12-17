@@ -65,3 +65,39 @@ Then:
 
   javac DecoratorCarDemo.java
   java DecoratorCarDemo
+
+------------------------------------------------------------------------------------------
+
+VIVA EXPLANATION Q.1
+
+What the program does:
+  It builds a car step by step using the Decorator pattern. A BasicCar is wrapped by
+  SportsCar or LuxuryCar, and each wrapper adds its own features to the assemble() output.
+
+How it works (step by step):
+  1. interface Car declares one method, assemble().
+  2. BasicCar implements Car and prints "Basic Car" - this is the plain object.
+  3. CarDecorator is an abstract class that implements Car and holds a Car field named car.
+     Its assemble() just calls car.assemble().
+  4. SportsCar and LuxuryCar extend CarDecorator. They call super.assemble() first, then
+     print their own text (" + Adding features of Sports Car" / "Luxury Car").
+  5. In main(), new SportsCar(new BasicCar()) wraps the basic car and assemble() is called.
+  6. Same for LuxuryCar(new BasicCar()).
+  7. Finally SportsCar(new LuxuryCar(new BasicCar())) stacks both decorators, so the output
+     is Basic Car + Luxury features + Sports features.
+
+Key concepts to mention:
+  - Decorator pattern: adds behaviour to an object at run time without changing its class.
+  - Composition over inheritance: the decorator HAS-A Car instead of making many subclasses.
+  - Same interface: decorator and real object both implement Car, so they are interchangeable.
+  - Decorators can be stacked in any order and combination.
+
+Likely viva questions:
+  Q: Which design pattern is used and what type is it?
+  A: Decorator pattern, a structural pattern.
+  Q: Why is CarDecorator abstract?
+  A: It only holds the wrapped Car and forwards the call; real features come from subclasses.
+  Q: How is Decorator different from inheritance?
+  A: Inheritance adds behaviour at compile time; Decorator adds it at run time by wrapping.
+  Q: Where is Decorator used in real Java?
+  A: Java I/O, for example new BufferedReader(new FileReader(...)).

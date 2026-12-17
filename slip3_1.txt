@@ -106,3 +106,39 @@ Then:
   java WeatherStationDemo
 
 NOTE: a "deprecated API" warning may appear. Ignore it, the program runs.
+
+------------------------------------------------------------------------------------------
+
+VIVA EXPLANATION Q.1
+
+What the program does:
+  It builds a weather station using the Observer pattern with Java's built-in Observable
+  and Observer. When new measurements are set, both displays update automatically.
+
+How it works (step by step):
+  1. WeatherData extends Observable and stores temperature, humidity and pressure.
+  2. setMesurment(t, h, p) saves the three values and calls mesurmentsChanged().
+  3. mesurmentsChanged() calls setChanged() (marks state as changed) and notifyObservers().
+  4. CurrentConditionsDisplay implements Observer; its constructor calls
+     weatherData.addObserver(this) to register itself.
+  5. Its update(Observable, Object) checks instanceof WeatherData, pulls temperature and
+     humidity with the getters and calls display().
+  6. StatisticsDisplay also registers and in update() computes average, max and min
+     temperature using tempSum, numReadings, maxTemp and minTemp.
+  7. main() creates WeatherData and both displays, then calls setMesurment three times.
+
+Key concepts to mention:
+  - Observer pattern: one-to-many dependency; observers are notified when the subject changes.
+  - Subject = Observable (WeatherData); Observers = the display classes.
+  - setChanged(): must be called, otherwise notifyObservers() does nothing.
+  - Pull model: observers call getters to fetch data (no data passed in notifyObservers()).
+
+Likely viva questions:
+  Q: What is the role of setChanged()?
+  A: It sets the changed flag; notifyObservers() notifies only if this flag is set.
+  Q: Push or pull model here?
+  A: Pull; notifyObservers() has no argument and observers call the getters.
+  Q: Why the @SuppressWarnings("deprecation")?
+  A: Observable and Observer are deprecated since Java 9 but still work.
+  Q: Benefit of Observer pattern?
+  A: Loose coupling; new displays can be added without changing WeatherData.

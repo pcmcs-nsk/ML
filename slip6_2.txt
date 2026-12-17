@@ -75,3 +75,37 @@ Steps (Proteus simulation, if board is not available):
   5. Double-click the Arduino Uno -> "Program File" -> browse to the .hex file -> OK.
   6. Click Play (bottom-left). For serial output add a VIRTUAL TERMINAL (Instruments),
      connect its RXD to Arduino TX (pin 1) and set baud rate 9600.
+
+------------------------------------------------------------------------------------------
+
+VIVA EXPLANATION Q.2
+
+What the program does:
+  It reads the temperature from a DHT11 sensor every 2 seconds and prints it. If the
+  temperature is above 30 degrees C, it prints an alert and switches the LED on.
+
+How it works (step by step):
+  1. #include <DHT.h> adds the DHT library. DHTPIN is 2 and DHTTYPE is DHT11.
+  2. DHT dht(DHTPIN, DHTTYPE) creates the sensor object. ledPin is 13 and THRESHOLD is 30.0.
+  3. In setup(), Serial.begin(9600), pinMode(ledPin, OUTPUT) and dht.begin() are called.
+  4. In loop(), dht.readTemperature() stores the value in the float variable temperature.
+  5. isnan(temperature) checks for a bad reading, prints "Failed to read from DHT sensor!".
+  6. Otherwise it prints "Temperature: ... C".
+  7. If temperature > THRESHOLD, it prints "ALERT: Temperature is too high!" and LED goes HIGH.
+  8. Else the LED goes LOW. delay(2000) gives the sensor time before the next reading.
+
+Key concepts to mention:
+  - DHT11: a digital sensor for temperature and humidity, with one data pin.
+  - Threshold: a fixed limit value used to decide when to raise a notification.
+  - isnan(): checks for an invalid (Not a Number) reading.
+  - Serial Monitor and LED are used as the notification output.
+
+Likely viva questions:
+  Q: What is the difference between DHT11 and DHT22?
+  A: DHT22 is more accurate and has a wider range. DHT11 is cheaper and less accurate.
+  Q: Why delay(2000)?
+  A: DHT sensors are slow, so they should not be read faster than about once per 1-2 seconds.
+  Q: Why check isnan()?
+  A: If the sensor is not connected or fails, the reading is NaN and must not be used.
+  Q: How can this be made a real notification?
+  A: Use an ESP32/ESP8266 to send an SMS, email or app message, or add a buzzer.

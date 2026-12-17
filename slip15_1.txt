@@ -117,3 +117,39 @@ Then:
 
   javac HomeTheaterTestDrive.java
   java HomeTheaterTestDrive
+
+------------------------------------------------------------------------------------------
+
+VIVA EXPLANATION Q.1
+
+What the program does:
+  It shows the Facade design pattern using a Home Theater. One simple class, HomeTheaterFacade,
+  hides many complex parts and gives the user just two easy calls: watchMovie and endMovie.
+
+How it works (step by step):
+  1. Subsystem classes Amplifier, DvdPlayer, Projector, TheaterLights, Screen and PopcornPopper
+     each have their own small methods like on(), off(), play(), dim().
+  2. HomeTheaterFacade holds a reference to all six objects, passed in through its constructor.
+  3. watchMovie(movie) calls them in order: popper on and pop, lights.dim(10), screen.down(),
+     projector.on and wideScreenMode, amp.on, setDvd, setSurroundSound, setVolume(5).
+  4. It then calls dvd.on() and dvd.play(movie) to start the film.
+  5. endMovie() does the reverse: popper off, lights on, screen up, projector off, amp off,
+     then dvd.stop(), eject() and off().
+  6. In main() of HomeTheaterTestDrive we create all objects, build the facade, and call
+     watchMovie("Inception") and then endMovie().
+
+Key concepts to mention:
+  - Facade pattern: a structural pattern giving one simple interface to a complex subsystem.
+  - Loose coupling: the client does not need to know about the individual devices.
+  - Subsystem classes are still usable directly if someone needs fine control.
+  - Composition: the facade "has-a" reference to each subsystem object.
+
+Likely viva questions:
+  Q: What is the Facade pattern?
+  A: It gives one simple unified interface to a set of complex classes, so using them is easy.
+  Q: Which class is the facade here?
+  A: HomeTheaterFacade.
+  Q: Which category of design pattern is Facade?
+  A: Structural pattern.
+  Q: Does the facade add new functionality?
+  A: No, it only simplifies by calling the existing subsystem methods in the right order.

@@ -88,3 +88,38 @@ Then:
 
   javac PizzaFactoryDemo.java
   java PizzaFactoryDemo
+
+------------------------------------------------------------------------------------------
+
+VIVA EXPLANATION Q.1
+
+What the program does:
+  It is a pizza store that uses the Factory Method pattern. Each store (New York or Chicago)
+  decides which pizza object to create, while the ordering steps stay the same for all stores.
+
+How it works (step by step):
+  1. Pizza is an abstract class with a name, an abstract prepare(), and bake(), cut(), box().
+  2. NYStyleCheesePizza and ChicagoStyleCheesePizza extend Pizza; each sets name, prepare().
+  3. ChicagoStyleCheesePizza overrides cut() to cut square slices instead of diagonal ones.
+  4. PizzaStore is abstract. createPizza(String type) is the abstract factory method.
+  5. orderPizza() calls createPizza(), then prepare(), bake(), cut(), box() and returns it.
+  6. NYPizzaStore and ChicagoPizzaStore override createPizza() and return their own pizza
+     when the type is "cheese".
+  7. In main(), nyStore.orderPizza("cheese") and chicagoStore.orderPizza("cheese") are called.
+
+Key concepts to mention:
+  - Factory Method pattern: a method in the parent class that subclasses override to decide
+    which object to create.
+  - Abstraction and inheritance: Pizza and PizzaStore are abstract, subclasses fill the gaps.
+  - Polymorphism: orderPizza() works with the Pizza type and never knows the real class.
+  - Loose coupling: the ordering code does not depend on concrete pizza classes.
+
+Likely viva questions:
+  Q: What is the Factory Method pattern?
+  A: It defines a method to create an object, but lets subclasses decide which class to make.
+  Q: Which is the factory method in your code?
+  A: createPizza() in PizzaStore, implemented by NYPizzaStore and ChicagoPizzaStore.
+  Q: Why is orderPizza() not overridden?
+  A: The order process is the same for every store, only the pizza created is different.
+  Q: How do you add a new pizza style?
+  A: Make a new Pizza subclass and a new store subclass. Existing code does not change.

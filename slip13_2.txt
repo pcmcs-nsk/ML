@@ -69,3 +69,38 @@ Steps (Proteus simulation, if board is not available):
   5. Double-click the Arduino Uno -> "Program File" -> browse to the .hex file -> OK.
   6. Click Play (bottom-left). For serial output add a VIRTUAL TERMINAL (Instruments),
      connect its RXD to Arduino TX (pin 1) and set baud rate 9600.
+
+------------------------------------------------------------------------------------------
+
+VIVA EXPLANATION Q.2
+
+What the program does:
+  It measures distance with an HC-SR04 ultrasonic sensor, prints it in cm on the Serial
+  Monitor, and blinks an LED on pin 13 continuously.
+
+How it works (step by step):
+  1. trigPin = 9, echoPin = 10 and ledPin = 13 are defined; trigPin and ledPin are OUTPUT,
+     echoPin is INPUT, and Serial.begin(9600) is started in setup().
+  2. In loop(), trigPin is set LOW for 2 microseconds to make it clean.
+  3. trigPin is set HIGH for 10 microseconds, which sends an ultrasonic burst, then LOW.
+  4. pulseIn(echoPin, HIGH) measures how long the echo pin stays HIGH (duration in us).
+  5. distance = duration * 0.034 / 2, where 0.034 cm/us is the speed of sound, and we
+     divide by 2 because the sound goes to the object and comes back.
+  6. The distance is printed as "Distance: X cm".
+  7. The LED is turned HIGH, delay(200), LOW, delay(200), so it blinks.
+
+Key concepts to mention:
+  - Ultrasonic sensor HC-SR04: sends sound pulses and times the echo to find distance.
+  - Speed of sound is about 340 m/s = 0.034 cm per microsecond.
+  - pulseIn() measures the length of a pulse on a pin.
+  - Digital output (LED) with digitalWrite and a 220 ohm resistor to limit current.
+
+Likely viva questions:
+  Q: Why divide by 2 in the formula?
+  A: The measured time is for going and coming back, so the one-way time is half.
+  Q: What is the formula for distance?
+  A: Distance = (time x speed of sound) / 2.
+  Q: What do TRIG and ECHO pins do?
+  A: TRIG starts the ultrasonic pulse; ECHO goes HIGH for the time the echo takes to return.
+  Q: Why is a resistor used with the LED?
+  A: To limit the current so the LED does not burn out.

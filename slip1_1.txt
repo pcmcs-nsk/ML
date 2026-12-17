@@ -59,3 +59,39 @@ Before running, create the input file:
 
   javac IODecoratorDemo.java
   java IODecoratorDemo
+
+------------------------------------------------------------------------------------------
+
+VIVA EXPLANATION Q.1
+
+What the program does:
+  It reads the text file test.txt and prints it on the screen with every uppercase letter
+  changed to lowercase. It does this using the Decorator pattern on Java I/O streams.
+
+How it works (step by step):
+  1. LowerCaseInputStream extends FilterInputStream, so it is a decorator of any InputStream.
+  2. Its constructor takes an InputStream "in" and passes it to super(in) (wrapped object).
+  3. The overridden read() calls super.read() and returns Character.toLowerCase of that byte
+     (or -1 at end of file).
+  4. The overridden read(byte[], offset, len) reads a block, then loops from offset to
+     offset + result and lowercases each byte in the array.
+  5. In main() of IODecoratorDemo, FileInputStream("test.txt") is wrapped in a
+     BufferedInputStream, which is wrapped in LowerCaseInputStream.
+  6. A while loop calls in.read() until it returns a negative value and prints each char.
+  7. in.close() closes the whole chain; IOException is caught and printed.
+
+Key concepts to mention:
+  - Decorator pattern: adds new behaviour to an object dynamically by wrapping it.
+  - FilterInputStream: the base decorator class of java.io, holds the wrapped stream.
+  - Wrapping order: FileInputStream (core) -> BufferedInputStream -> LowerCaseInputStream.
+  - Composition over inheritance: behaviour is added by wrapping, not by subclassing the core.
+
+Likely viva questions:
+  Q: Which design pattern is used here?
+  A: Decorator pattern; the stream is wrapped to add lowercase conversion.
+  Q: Why extend FilterInputStream?
+  A: It already holds the inner stream and forwards calls, so we override only read().
+  Q: Why override both read() methods?
+  A: One reads a single byte and one reads a byte array; both must convert to lowercase.
+  Q: Name another decorator in java.io.
+  A: BufferedInputStream, DataInputStream, BufferedReader, LineNumberInputStream.

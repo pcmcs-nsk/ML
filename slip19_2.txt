@@ -88,3 +88,42 @@ Steps:
        ping -c 4 google.com       -> -c 4 stops after 4 packets (otherwise Ctrl+C)
        sudo reboot                -> run this LAST, it restarts the Pi
   4. Take a screenshot of the terminal output if the examiner asks for proof.
+
+------------------------------------------------------------------------------------------
+
+VIVA EXPLANATION Q.19.2
+
+What the program does:
+  It is a list of common Linux commands run in the Raspberry Pi terminal. They cover files,
+  folders, archives, processes, permissions, scheduling and networking.
+
+How it works (step by step):
+  1. ls, ls -l, ls -a list files: normal, long format with details, and including hidden.
+  2. cd Documents, cd .. and cd ~ move into a folder, up one level, and to the home folder.
+  3. touch notes.txt creates an empty file; mkdir Project and rmdir Project make and remove
+     a folder; mv renames or moves; rm and rm -r delete files and folders.
+  4. man ls shows the manual page of a command (press q to quit).
+  5. tar -cvf makes an archive and tar -xvf extracts it; gzip and gunzip compress and
+     decompress it.
+  6. cat shows or joins files; more and less show a file page by page.
+  7. ps and ps -ef list running processes; sudo runs a command as administrator
+     (sudo apt update, sudo reboot).
+  8. crontab -e edits scheduled jobs; sudo chown pi:pi and sudo chgrp pi change owner and
+     group; ping google.com tests network connectivity.
+
+Key concepts to mention:
+  - Raspberry Pi OS is a Debian based Linux, and the terminal is the command line shell.
+  - sudo gives temporary root (superuser) rights.
+  - cron is the job scheduler; a crontab line has minute, hour, day, month, weekday.
+  - Ownership: every file has an owner, a group and permissions (chown, chgrp, chmod).
+  - ping uses ICMP packets; -c 4 sends only four.
+
+Likely viva questions:
+  Q: Difference between rm and rmdir?
+  A: rm deletes files (rm -r deletes folders with contents); rmdir removes only empty folders.
+  Q: Difference between more and less?
+  A: more only moves forward; less lets you scroll forward and backward.
+  Q: What does tar -cvf mean?
+  A: c = create, v = verbose, f = file name of the archive.
+  Q: What is cron used for?
+  A: To run commands or scripts automatically at set times.

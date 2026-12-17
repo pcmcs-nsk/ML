@@ -56,3 +56,37 @@ Steps (Proteus simulation, if board is not available):
   5. Double-click the Arduino Uno -> "Program File" -> browse to the .hex file -> OK.
   6. Click Play (bottom-left). For serial output add a VIRTUAL TERMINAL (Instruments),
      connect its RXD to Arduino TX (pin 1) and set baud rate 9600.
+
+------------------------------------------------------------------------------------------
+
+VIVA EXPLANATION Q.2
+
+What the program does:
+  It reads a touch sensor connected to the Arduino. When a finger touches the sensor, it
+  prints a message and switches the LED on. When there is no touch, the LED is switched off.
+
+How it works (step by step):
+  1. touchPin is set to 2 (sensor output) and ledPin is set to 13 (LED).
+  2. In setup(), pinMode(touchPin, INPUT) and pinMode(ledPin, OUTPUT) set the pin directions.
+  3. Serial.begin(9600) starts serial communication at 9600 baud.
+  4. In loop(), digitalRead(touchPin) stores the sensor state in touchState.
+  5. If touchState is HIGH, it prints "Finger detected on sensor!" and sets the LED HIGH.
+  6. Otherwise it prints "No touch detected" and sets the LED LOW.
+  7. delay(200) waits 0.2 second, then loop() repeats forever.
+
+Key concepts to mention:
+  - Touch sensor (TTP223): a capacitive sensor that gives a HIGH output when touched.
+  - Digital input: digitalRead() gives HIGH (1) or LOW (0).
+  - Digital output: digitalWrite() controls the LED.
+  - Serial Monitor: used to see the messages from Serial.println().
+
+Likely viva questions:
+  Q: How does a capacitive touch sensor work?
+  A: A finger changes the capacitance of the sensing pad, and the chip turns this into a
+     HIGH signal on its output pin.
+  Q: What is the use of setup() and loop()?
+  A: setup() runs once for initial settings, loop() runs again and again.
+  Q: Why is the LED on pin 13?
+  A: Pin 13 has the on-board LED of Arduino Uno, so no extra wiring is needed.
+  Q: What does Serial.begin(9600) do?
+  A: It starts serial communication at 9600 bits per second so we can print to the monitor.
