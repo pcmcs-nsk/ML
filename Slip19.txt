@@ -1,0 +1,183 @@
+==========================================================================================
+SLIP 19
+==========================================================================================
+
+Q.1 Write a Java Program to implement Factory method for Pizza Store with createPizza(), orderPizza(), prepare(), Bake(), cut(), box(). Use this to create variety of pizzas like NyStyleCheesePizza, ChicagoStyleCheesePizza etc. [13 M]
+
+abstract class Pizza {
+    String name;
+
+    abstract void prepare();
+
+    void bake()  { System.out.println("Baking " + name + " for 25 minutes at 350"); }
+    void cut()   { System.out.println("Cutting " + name + " into diagonal slices"); }
+    void box()   { System.out.println("Placing " + name + " in official PizzaStore box"); }
+
+    public String getName() { return name; }
+}
+
+class NYStyleCheesePizza extends Pizza {
+    public NYStyleCheesePizza() { name = "NY Style Sauce and Cheese Pizza"; }
+    void prepare() {
+        System.out.println("Preparing " + name);
+        System.out.println("Tossing dough, adding sauce, adding cheese...");
+    }
+}
+
+class ChicagoStyleCheesePizza extends Pizza {
+    public ChicagoStyleCheesePizza() { name = "Chicago Style Deep Dish Cheese Pizza"; }
+    void prepare() {
+        System.out.println("Preparing " + name);
+        System.out.println("Tossing deep dish dough, adding thick sauce, adding extra cheese...");
+    }
+    void cut() { System.out.println("Cutting " + name + " into square slices"); }
+}
+
+abstract class PizzaStore {
+    abstract Pizza createPizza(String type);
+
+    public Pizza orderPizza(String type) {
+        Pizza pizza = createPizza(type);
+        System.out.println("--- Making a " + pizza.getName() + " ---");
+        pizza.prepare();
+        pizza.bake();
+        pizza.cut();
+        pizza.box();
+        return pizza;
+    }
+}
+
+class NYPizzaStore extends PizzaStore {
+    Pizza createPizza(String type) {
+        if (type.equals("cheese")) return new NYStyleCheesePizza();
+        return null;
+    }
+}
+
+class ChicagoPizzaStore extends PizzaStore {
+    Pizza createPizza(String type) {
+        if (type.equals("cheese")) return new ChicagoStyleCheesePizza();
+        return null;
+    }
+}
+
+public class PizzaFactoryDemo {
+    public static void main(String[] args) {
+        PizzaStore nyStore = new NYPizzaStore();
+        PizzaStore chicagoStore = new ChicagoPizzaStore();
+
+        Pizza pizza = nyStore.orderPizza("cheese");
+        System.out.println("Ordered a " + pizza.getName() + "\n");
+
+        pizza = chicagoStore.orderPizza("cheese");
+        System.out.println("Ordered a " + pizza.getName());
+    }
+}
+
+------------------------------------------------------------------------------------------
+
+Q.2 Start Raspberry Pi and execute various Linux commands in command terminal window: ls, cd, touch, mv, rm, man, mkdir, rmdir, tar, gzip, cat, more, less, ps, sudo, cron, chown, chgrp, ping, etc. [13 M]
+
+ls
+ls -l
+ls -a
+
+cd Documents
+cd ..
+cd ~
+
+touch notes.txt
+
+mv notes.txt myNotes.txt
+mv myNotes.txt Documents/
+
+rm myNotes.txt
+rm -r SomeFolder/
+
+man ls
+man chmod
+
+mkdir Project
+
+rmdir Project
+
+tar -cvf archive.tar Documents/
+tar -xvf archive.tar
+
+gzip archive.tar
+gunzip archive.tar.gz
+
+cat notes.txt
+cat file1.txt file2.txt > combined.txt
+
+more notes.txt
+
+less notes.txt
+
+ps
+ps -ef
+
+sudo apt update
+sudo reboot
+
+crontab -e
+
+sudo chown pi:pi notes.txt
+
+sudo chgrp pi notes.txt
+
+ping google.com
+ping -c 4 192.168.1.1
+
+------------------------------------------------------------------------------------------
+
+==========================================================================================
+HOW TO RUN - SLIP 19
+==========================================================================================
+
+HOW TO RUN Q.1 (Java on Ubuntu)
+
+Install Java (one time only):
+  sudo apt update
+  sudo apt install -y default-jdk
+
+Then:
+  nano PizzaFactoryDemo.java
+  (paste the code, then Ctrl+O, Enter, Ctrl+X)
+
+  javac PizzaFactoryDemo.java
+  java PizzaFactoryDemo
+
+------------------------------------------------------------------------------------------
+
+HOW TO RUN Q.2 (Raspberry Pi Linux commands)
+
+Requirements:
+  - Raspberry Pi with Raspberry Pi OS (write the OS to an SD card with "Raspberry Pi
+    Imager" from raspberrypi.com/software), connected to monitor/keyboard or via SSH.
+  - No separate software installation is needed; all commands are built in.
+  - No Pi available? On Windows install WSL (run `wsl --install` in PowerShell as admin,
+    restart, open "Ubuntu") - the same commands work there.
+
+Steps:
+  1. Start the Raspberry Pi and log in (default user is usually "pi" or the user you set).
+  2. Open the Terminal: click the black ">_" icon on the taskbar or press Ctrl+Alt+T.
+  3. Type the commands one by one and press Enter. Suggested order so every command works:
+       touch notes.txt            -> creates the file first
+       ls, ls -l, ls -a           -> list files
+       mkdir Project              -> create folder
+       cd Project / cd .. / cd ~  -> move around
+       mv notes.txt myNotes.txt   -> rename;   rm myNotes.txt -> delete
+       tar -cvf archive.tar Documents/  -> then gzip archive.tar -> gunzip archive.tar.gz
+       cat / more / less file     -> in more/less press q to quit, space = next page
+       man ls                     -> press q to quit the manual
+       ps, ps -ef                 -> running processes
+       sudo apt update            -> needs internet
+       crontab -e                 -> choose nano (option 1), add a line like:
+                                     * * * * * echo "hello" >> ~/cron.log
+                                     save with Ctrl+O, Enter, exit with Ctrl+X
+       sudo chown pi:pi notes.txt / sudo chgrp pi notes.txt
+                                  -> replace "pi" with your own user name (run `whoami`)
+       ping -c 4 google.com       -> -c 4 stops after 4 packets (otherwise Ctrl+C)
+       sudo reboot                -> run this LAST, it restarts the Pi
+  4. Take a screenshot of the terminal output if the examiner asks for proof.

@@ -1,0 +1,135 @@
+==========================================================================================
+SLIP 20
+==========================================================================================
+
+Q.1 Write a Java Program to implement I/O Decorator for converting uppercase letters to lower case letters. [13 M]
+
+import java.io.*;
+
+class LowerCaseInputStream extends FilterInputStream {
+
+    protected LowerCaseInputStream(InputStream in) {
+        super(in);
+    }
+
+    public int read() throws IOException {
+        int c = super.read();
+        return (c == -1 ? c : Character.toLowerCase((char) c));
+    }
+
+    public int read(byte[] b, int offset, int len) throws IOException {
+        int result = super.read(b, offset, len);
+        for (int i = offset; i < offset + result; i++) {
+            b[i] = (byte) Character.toLowerCase((char) b[i]);
+        }
+        return result;
+    }
+}
+
+public class IODecoratorDemo {
+    public static void main(String[] args) throws IOException {
+        int c;
+        try {
+            InputStream in = new LowerCaseInputStream(
+                    new BufferedInputStream(new FileInputStream("test.txt")));
+            while ((c = in.read()) >= 0) {
+                System.out.print((char) c);
+            }
+            in.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
+
+------------------------------------------------------------------------------------------
+
+Q.2 Write python programs on Pi: a) Read name and print Hello message, b) sum/difference/product/division of two numbers, c) word and character count of a string, d) area of a shape (rectangle, triangle, circle) [13 M]
+
+name = input("Enter your name: ")
+print("Hello, " + name + "!")
+
+a = float(input("Enter first number: "))
+b = float(input("Enter second number: "))
+
+print("Sum         :", a + b)
+print("Difference  :", a - b)
+print("Product     :", a * b)
+
+if b != 0:
+    print("Division    :", a / b)
+else:
+    print("Division    : undefined (division by zero)")
+
+text = input("Enter a string: ")
+
+words = text.split()
+print("Word count      :", len(words))
+print("Character count :", len(text))
+
+import math
+
+shape = input("Enter shape (rectangle/triangle/circle): ").strip().lower()
+
+if shape == "rectangle":
+    length = float(input("Enter length: "))
+    width  = float(input("Enter width: "))
+    print("Area of Rectangle =", length * width)
+
+elif shape == "triangle":
+    base   = float(input("Enter base: "))
+    height = float(input("Enter height: "))
+    print("Area of Triangle =", 0.5 * base * height)
+
+elif shape == "circle":
+    radius = float(input("Enter radius: "))
+    print("Area of Circle =", math.pi * radius * radius)
+
+else:
+    print("Invalid shape entered")
+
+------------------------------------------------------------------------------------------
+
+==========================================================================================
+HOW TO RUN - SLIP 20
+==========================================================================================
+
+HOW TO RUN Q.1 (Java on Ubuntu)
+
+Install Java (one time only):
+  sudo apt update
+  sudo apt install -y default-jdk
+
+Then:
+  nano IODecoratorDemo.java
+  (paste the code, then Ctrl+O, Enter, Ctrl+X)
+
+Before running, create the input file:
+  echo "HELLO WORLD, THIS IS UPPERCASE TEXT" > test.txt
+
+  javac IODecoratorDemo.java
+  java IODecoratorDemo
+
+------------------------------------------------------------------------------------------
+
+HOW TO RUN Q.2 (Python on Raspberry Pi - Thonny)
+
+Installation:
+  - Raspberry Pi OS already has Python 3 and Thonny:
+      Menu (raspberry icon) -> Programming -> Thonny Python IDE.
+  - If Thonny is missing on the Pi:   sudo apt update && sudo apt install thonny
+  - To practice on a Windows/Linux PC: download Thonny from thonny.org and install
+    (it includes Python, nothing else needed).
+
+Steps (Thonny):
+  1. Open Thonny -> File -> New.
+  2. Paste the program. You can paste all parts a), b), c), d) in one file, or make a
+     separate file for each part (e.g. hello.py, calc.py, count.py, area.py).
+  3. File -> Save as -> give a name ending with .py (e.g. slip20.py).
+  4. Click the green Run button (or press F5).
+  5. Type the inputs in the "Shell" pane at the bottom (it asks name, numbers, string,
+     shape) and press Enter after each one.
+  6. Make sure Thonny's interpreter is "Local Python 3" (bottom-right corner / Tools ->
+     Options -> Interpreter).
+
+Alternative (terminal on Pi):   python3 slip20.py

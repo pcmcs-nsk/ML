@@ -1,0 +1,137 @@
+==========================================================================================
+SLIP 01
+==========================================================================================
+
+Q.1 Write a Java Program to implement I/O Decorator for converting uppercase letters to lower case letters. [13 M]
+
+import java.io.*;
+
+class LowerCaseInputStream extends FilterInputStream {
+
+    protected LowerCaseInputStream(InputStream in) {
+        super(in);
+    }
+
+    public int read() throws IOException {
+        int c = super.read();
+        return (c == -1 ? c : Character.toLowerCase((char) c));
+    }
+
+    public int read(byte[] b, int offset, int len) throws IOException {
+        int result = super.read(b, offset, len);
+        for (int i = offset; i < offset + result; i++) {
+            b[i] = (byte) Character.toLowerCase((char) b[i]);
+        }
+        return result;
+    }
+}
+
+public class IODecoratorDemo {
+    public static void main(String[] args) throws IOException {
+        int c;
+        try {
+            InputStream in = new LowerCaseInputStream(
+                    new BufferedInputStream(new FileInputStream("test.txt")));
+            while ((c = in.read()) >= 0) {
+                System.out.print((char) c);
+            }
+            in.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
+
+------------------------------------------------------------------------------------------
+
+Q.2 Write a program to sense the available networks using Arduino [13 M]
+
+#include <WiFi.h>
+
+void setup() {
+  Serial.begin(115200);
+  delay(1000);
+  WiFi.mode(WIFI_STA);
+  WiFi.disconnect();
+  delay(100);
+  Serial.println("Setup done, starting network scan...");
+}
+
+void loop() {
+  Serial.println("Scanning available networks...");
+  int n = WiFi.scanNetworks();
+  Serial.println("Scan complete.");
+
+  if (n == 0) {
+    Serial.println("No networks found");
+  } else {
+    Serial.print(n);
+    Serial.println(" networks found:");
+    for (int i = 0; i < n; ++i) {
+      Serial.print(i + 1);
+      Serial.print(": ");
+      Serial.print(WiFi.SSID(i));
+      Serial.print("  (");
+      Serial.print(WiFi.RSSI(i));
+      Serial.print(" dBm)  ");
+      Serial.println((WiFi.encryptionType(i) == WIFI_AUTH_OPEN) ? "Open" : "Encrypted");
+      delay(10);
+    }
+  }
+  Serial.println("");
+  delay(5000);
+}
+
+------------------------------------------------------------------------------------------
+
+==========================================================================================
+HOW TO RUN - SLIP 01
+==========================================================================================
+
+HOW TO RUN Q.1 (Java on Ubuntu)
+
+Install Java (one time only):
+  sudo apt update
+  sudo apt install -y default-jdk
+
+Then:
+  nano IODecoratorDemo.java
+  (paste the code, then Ctrl+O, Enter, Ctrl+X)
+
+Before running, create the input file:
+  echo "HELLO WORLD, THIS IS UPPERCASE TEXT" > test.txt
+
+  javac IODecoratorDemo.java
+  java IODecoratorDemo
+
+------------------------------------------------------------------------------------------
+
+HOW TO RUN Q.2 (ESP32 Wi-Fi program)
+
+IMPORTANT: this code uses <WiFi.h> and WIFI_AUTH_OPEN, so it works on an ESP32 board
+(e.g. ESP32 DevKit), NOT on Arduino Uno. Proteus cannot simulate Wi-Fi, so use the real
+board or the free online simulator Wokwi (wokwi.com).
+
+One-time installation (Arduino IDE + ESP32 support):
+  1. Install Arduino IDE 2.x from arduino.cc/en/software.
+  2. File -> Preferences -> "Additional boards manager URLs" -> paste:
+       https://espressif.github.io/arduino-esp32/package_esp32_index.json   -> OK
+  3. Tools -> Board -> Boards Manager -> search "esp32" -> install "esp32 by Espressif
+     Systems" (takes a few minutes).
+  4. Install the USB driver if the COM port does not appear (CP210x or CH340, depends on
+     the board).
+  (No separate library is needed - WiFi.h comes with the ESP32 package.)
+
+Steps:
+  1. Connect the ESP32 to the PC with a micro-USB data cable.
+  2. File -> New Sketch, paste the Q.2 code.
+  3. Tools -> Board -> esp32 -> ESP32 Dev Module.
+  4. Tools -> Port -> select the COM port.
+  5. Click Upload. If it shows "Connecting......", press and hold the BOOT button on the
+     board until upload starts.
+  6. Tools -> Serial Monitor -> set baud rate to 115200 (the code uses 115200). If you see
+     garbage text, the baud rate is wrong. Press the EN/RESET button to restart the program.
+
+Wokwi alternative (no hardware): wokwi.com -> New Project -> ESP32 -> paste the code ->
+click the green Play button. Wokwi provides a test network named "Wokwi-GUEST".
+Expected output: list of networks with name, signal strength (dBm) and Open/Encrypted.

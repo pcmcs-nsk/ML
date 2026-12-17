@@ -1,0 +1,153 @@
+==========================================================================================
+SLIP 16
+==========================================================================================
+
+Q.1 Write a Java Program to implement Observer Design Pattern for number conversion. Accept a number in Decimal form and represent it in Hexadecimal, Octal and Binary. Change the Number and it reflects in other forms also [13 M]
+
+import java.util.Observable;
+import java.util.Observer;
+import java.util.Scanner;
+
+class NumberData extends Observable {
+    private int number;
+
+    public int getNumber() { return number; }
+
+    public void setNumber(int number) {
+        this.number = number;
+        setChanged();
+        notifyObservers();
+    }
+}
+
+class BinaryDisplay implements Observer {
+    public void update(Observable o, Object arg) {
+        int number = ((NumberData) o).getNumber();
+        System.out.println("Binary representation      : " + Integer.toBinaryString(number));
+    }
+}
+
+class OctalDisplay implements Observer {
+    public void update(Observable o, Object arg) {
+        int number = ((NumberData) o).getNumber();
+        System.out.println("Octal representation       : " + Integer.toOctalString(number));
+    }
+}
+
+class HexaDisplay implements Observer {
+    public void update(Observable o, Object arg) {
+        int number = ((NumberData) o).getNumber();
+        System.out.println("Hexadecimal representation  : "
+                + Integer.toHexString(number).toUpperCase());
+    }
+}
+
+@SuppressWarnings("deprecation")
+public class NumberConversionObserverDemo {
+    public static void main(String[] args) {
+        NumberData numberData = new NumberData();
+        numberData.addObserver(new BinaryDisplay());
+        numberData.addObserver(new OctalDisplay());
+        numberData.addObserver(new HexaDisplay());
+
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter decimal numbers one by one (enter -1 to stop):");
+
+        int num = sc.nextInt();
+        while (num != -1) {
+            System.out.println("\nDecimal entered: " + num);
+            numberData.setNumber(num);
+            num = sc.nextInt();
+        }
+        sc.close();
+    }
+}
+
+------------------------------------------------------------------------------------------
+
+Q.2 Write a program to connect with the available Wi-Fi using Arduino. [13 M]
+
+#include <WiFi.h>
+
+const char* ssid     = "YourWiFiName";
+const char* password = "YourWiFiPassword";
+
+void setup() {
+  Serial.begin(115200);
+  delay(1000);
+  Serial.println();
+  Serial.print("Connecting to ");
+  Serial.println(ssid);
+
+  WiFi.begin(ssid, password);
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  Serial.println("");
+  Serial.println("WiFi connected successfully!");
+  Serial.print("IP address: ");
+  Serial.println(WiFi.localIP());
+}
+
+void loop() {
+}
+
+------------------------------------------------------------------------------------------
+
+==========================================================================================
+HOW TO RUN - SLIP 16
+==========================================================================================
+
+HOW TO RUN Q.1 (Java on Ubuntu)
+
+Install Java (one time only):
+  sudo apt update
+  sudo apt install -y default-jdk
+
+Then:
+  nano NumberConversionObserverDemo.java
+  (paste the code, then Ctrl+O, Enter, Ctrl+X)
+
+  javac NumberConversionObserverDemo.java
+  java NumberConversionObserverDemo
+
+NOTE: the program asks for a decimal number - type it and press Enter.
+
+------------------------------------------------------------------------------------------
+
+HOW TO RUN Q.2 (ESP32 Wi-Fi program)
+
+IMPORTANT: this code uses <WiFi.h> and WIFI_AUTH_OPEN, so it works on an ESP32 board
+(e.g. ESP32 DevKit), NOT on Arduino Uno. Proteus cannot simulate Wi-Fi, so use the real
+board or the free online simulator Wokwi (wokwi.com).
+
+One-time installation (Arduino IDE + ESP32 support):
+  1. Install Arduino IDE 2.x from arduino.cc/en/software.
+  2. File -> Preferences -> "Additional boards manager URLs" -> paste:
+       https://espressif.github.io/arduino-esp32/package_esp32_index.json   -> OK
+  3. Tools -> Board -> Boards Manager -> search "esp32" -> install "esp32 by Espressif
+     Systems" (takes a few minutes).
+  4. Install the USB driver if the COM port does not appear (CP210x or CH340, depends on
+     the board).
+  (No separate library is needed - WiFi.h comes with the ESP32 package.)
+
+Steps:
+  1. Connect the ESP32 to the PC with a micro-USB data cable.
+  2. File -> New Sketch, paste the Q.2 code.
+     CHANGE these two lines to your own Wi-Fi (2.4 GHz only, ESP32 does not support 5 GHz):
+         const char* ssid     = "YourWiFiName";
+         const char* password = "YourWiFiPassword";
+     (mobile hotspot also works)
+  3. Tools -> Board -> esp32 -> ESP32 Dev Module.
+  4. Tools -> Port -> select the COM port.
+  5. Click Upload. If it shows "Connecting......", press and hold the BOOT button on the
+     board until upload starts.
+  6. Tools -> Serial Monitor -> set baud rate to 115200 (the code uses 115200). If you see
+     garbage text, the baud rate is wrong. Press the EN/RESET button to restart the program.
+
+Wokwi alternative (no hardware): use  ssid = "Wokwi-GUEST"  and  password = ""
+(empty string) in the code, then click Play. Expected output: "WiFi connected successfully!"
+followed by the IP address.
