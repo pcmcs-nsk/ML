@@ -35,12 +35,14 @@ print("Lasso predicted price for 5 rooms:", lasso_price[0])
 HOW TO RUN Q.1 (Jupyter Notebook)
 ==========================================================================================
 
-If Jupyter Notebook is not installed, run these in Command Prompt / terminal:
+If Jupyter Notebook is not installed, open Command Prompt as Administrator
+(Start menu -> type cmd -> right-click Command Prompt -> Run as administrator) and run:
 
   pip install notebook          (install, one time only)
   jupyter notebook              (start it; the browser opens)
 
-Then create a new Python 3 notebook and use one cell per step below.
+Then in Jupyter click:  File -> New -> Notebook  (if it asks for a kernel, choose Python 3).
+Use one cell per step below.
 Run each cell with Shift+Enter.
 
 Cell 1 (create the dataset file - skip this if you already have the real boston_houses.csv in the notebook folder):
