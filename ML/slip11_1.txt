@@ -1,0 +1,119 @@
+Q.1 Write a python program to implement Polynomial Linear Regression for Boston Housing Dataset. [13 M]
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+
+df = pd.read_csv("boston_houses.csv")
+df = df.dropna()
+
+X = df[['RM']]
+y = df['Price']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+poly = PolynomialFeatures(degree=2)
+X_train_poly = poly.fit_transform(X_train)
+X_test_poly = poly.transform(X_test)
+
+model = LinearRegression()
+model.fit(X_train_poly, y_train)
+
+y_pred = model.predict(X_test_poly)
+
+print("MSE:", mean_squared_error(y_test, y_pred))
+print("R2 Score:", r2_score(y_test, y_pred))
+
+
+==========================================================================================
+HOW TO RUN Q.1 (Python on Ubuntu)
+==========================================================================================
+
+Install (one time only):
+  sudo apt update
+  sudo apt install -y python3-pip python3-pandas python3-numpy python3-matplotlib python3-sklearn python3-scipy python3-tk
+
+Then:
+  nano slip11_q1.py
+  (paste the code, then Ctrl+O, Enter, Ctrl+X)
+
+Before running, create the dataset file (copy-paste this whole block in terminal):
+
+cat > boston_houses.csv << 'EOF'
+RM,Price
+6.55,17.6
+8.3,35.0
+5.08,8.1
+8.29,28.7
+5.75,18.9
+6.19,17.6
+7.81,27.7
+6.14,14.4
+6.7,14.7
+4.61,9.6
+7.51,24.2
+6.65,15.4
+5.82,12.4
+7.65,24.7
+5.71,11.2
+6.31,16.4
+5.04,11.0
+6.11,15.6
+5.31,10.6
+5.55,14.4
+7.5,26.1
+5.62,14.0
+6.44,15.3
+8.42,32.4
+8.35,28.8
+7.4,25.4
+6.66,15.9
+5.61,15.4
+5.14,11.1
+8.38,27.2
+EOF
+
+(This is small sample data. If you already have the real file, skip this and keep it in the same folder.)
+
+  python3 slip11_q1.py
+
+(Close the graph window to let the program finish.)
+
+------------------------------------------------------------------------------------------
+ALGORITHM SHORT DESCRIPTION
+------------------------------------------------------------------------------------------
+
+Q.1 Polynomial Linear Regression
+    Used when data is curved. PolynomialFeatures adds powers of x (x, x^2, x^3 ...) and then ordinary linear regression is fitted on these new features, so the line becomes a curve: y = b0 + b1*x + b2*x^2 + ... Higher degree fits better but can overfit.
+
+
+------------------------------------------------------------------------------------------
+VIVA EXPLANATION Q.1
+------------------------------------------------------------------------------------------
+
+What the program does:
+  It fits Polynomial Regression (degree 2) to the Boston housing data to predict Price from RM (average number of rooms) and prints MSE and R2.
+
+How it works (step by step):
+  1. Load boston_houses.csv, drop nulls; X = ['RM'], y = 'Price'.
+  2. train_test_split(test_size=0.2, random_state=42).
+  3. PolynomialFeatures(degree=2) converts x into [1, x, x^2]; fit_transform on train, transform on test.
+  4. LinearRegression() is trained on these polynomial features, so the fitted curve is y = b0 + b1*x + b2*x^2.
+  5. predict on the transformed test data, then print MSE and R2 score.
+
+Key concepts to mention:
+  - Polynomial regression = linear regression on polynomial features; it fits a curve, not a straight line.
+  - It is still linear in the coefficients.
+  - Too high a degree causes overfitting.
+
+Likely viva questions:
+  Q: Why polynomial regression?
+  A: Because the relation between RM and Price is not a straight line.
+  Q: What does PolynomialFeatures do?
+  A: Creates x^2, x^3 ... terms from the input.
+  Q: Why transform (not fit_transform) on test data?
+  A: To use the same transformation learned from training data.
+  Q: What is overfitting?
+  A: Model fits training data too closely and performs badly on new data.

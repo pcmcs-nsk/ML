@@ -1,0 +1,103 @@
+Q.2 Write a python program to implement Naive Bayes on weather forecast dataset. [13 M]
+
+import pandas as pd
+from sklearn.preprocessing import LabelEncoder
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import GaussianNB
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+df = pd.read_csv("weather.csv")
+
+le = LabelEncoder()
+for col in df.columns:
+    df[col] = le.fit_transform(df[col])
+
+X = df.drop('Play', axis=1)
+y = df['Play']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+model = GaussianNB()
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print("Confusion Matrix:\n", confusion_matrix(y_test, y_pred))
+
+
+==========================================================================================
+HOW TO RUN Q.2 (Python on Ubuntu)
+==========================================================================================
+
+Install (one time only):
+  sudo apt update
+  sudo apt install -y python3-pip python3-pandas python3-numpy python3-matplotlib python3-sklearn python3-scipy python3-tk
+
+Then:
+  nano slip19_q2.py
+  (paste the code, then Ctrl+O, Enter, Ctrl+X)
+
+Before running, create the dataset file (copy-paste this whole block in terminal):
+
+cat > weather.csv << 'EOF'
+Outlook,Temperature,Humidity,Windy,Play
+Sunny,Hot,High,Weak,No
+Sunny,Hot,High,Strong,No
+Overcast,Hot,High,Weak,Yes
+Rainy,Mild,High,Weak,Yes
+Rainy,Cool,Normal,Weak,Yes
+Rainy,Cool,Normal,Strong,No
+Overcast,Cool,Normal,Strong,Yes
+Sunny,Mild,High,Weak,No
+Sunny,Cool,Normal,Weak,Yes
+Rainy,Mild,Normal,Weak,Yes
+Sunny,Mild,Normal,Strong,Yes
+Overcast,Mild,High,Strong,Yes
+Overcast,Hot,Normal,Weak,Yes
+Rainy,Mild,High,Strong,No
+EOF
+
+(This is small sample data. If you already have the real file, skip this and keep it in the same folder.)
+
+  python3 slip19_q2.py
+
+(Close the graph window to let the program finish.)
+
+------------------------------------------------------------------------------------------
+ALGORITHM SHORT DESCRIPTION
+------------------------------------------------------------------------------------------
+
+Q.2 Gaussian Naive Bayes
+    Probabilistic classifier based on Bayes theorem: P(class|features) = P(features|class)*P(class)/P(features). Naive because it assumes all features are independent. It calculates the probability of each class and predicts the class with the highest probability. Text categories (sunny, rainy...) are label-encoded to numbers first.
+
+
+------------------------------------------------------------------------------------------
+VIVA EXPLANATION Q.2
+------------------------------------------------------------------------------------------
+
+What the program does:
+  It predicts whether to play (Yes/No) from weather conditions using the Naive Bayes classifier and prints accuracy and confusion matrix.
+
+How it works (step by step):
+  1. Load weather.csv; all columns are text, so LabelEncoder converts each column into numbers.
+  2. X = all columns except 'Play'; y = 'Play'.
+  3. train_test_split(test_size=0.2, random_state=42).
+  4. GaussianNB().fit() learns the mean/variance of each feature per class and the class priors.
+  5. predict(X_test) picks the class with the highest posterior probability using Bayes theorem.
+  6. accuracy_score and confusion_matrix are printed.
+
+Key concepts to mention:
+  - Bayes theorem: P(class | features) = P(features | class) * P(class) / P(features).
+  - 'Naive' = assumes all features are independent of each other given the class.
+  - Supervised classification; fast and works well on small data.
+
+Likely viva questions:
+  Q: Why is it called naive?
+  A: It assumes features are independent.
+  Q: State Bayes theorem.
+  A: P(A|B) = P(B|A) * P(A) / P(B).
+  Q: Why LabelEncoder?
+  A: The data is text; the model needs numbers.
+  Q: What is GaussianNB?
+  A: Naive Bayes that assumes continuous features follow a normal distribution.

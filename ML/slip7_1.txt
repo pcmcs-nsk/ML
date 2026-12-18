@@ -1,0 +1,88 @@
+Q.1 Fit the simple linear regression model to Salary_positions.csv data. Predict the salary of level 11 and level 12 employees. [13 M]
+
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+
+df = pd.read_csv("Salary_positions.csv")
+
+X = df[['Level']]
+y = df['Salary']
+
+model = LinearRegression()
+model.fit(X, y)
+
+pred_11 = model.predict([[11]])
+pred_12 = model.predict([[12]])
+
+print("Predicted salary for level 11:", pred_11[0])
+print("Predicted salary for level 12:", pred_12[0])
+
+
+==========================================================================================
+HOW TO RUN Q.1 (Python on Ubuntu)
+==========================================================================================
+
+Install (one time only):
+  sudo apt update
+  sudo apt install -y python3-pip python3-pandas python3-numpy python3-matplotlib python3-sklearn python3-scipy python3-tk
+
+Then:
+  nano slip07_q1.py
+  (paste the code, then Ctrl+O, Enter, Ctrl+X)
+
+Before running, create the dataset file (copy-paste this whole block in terminal):
+
+cat > Salary_positions.csv << 'EOF'
+Position,Level,Salary
+Business Analyst,1,45000
+Junior Consultant,2,50000
+Senior Consultant,3,60000
+Manager,4,80000
+Country Manager,5,110000
+Region Manager,6,150000
+Partner,7,200000
+Senior Partner,8,300000
+C-level,9,500000
+CEO,10,1000000
+EOF
+
+(This is small sample data. If you already have the real file, skip this and keep it in the same folder.)
+
+  python3 slip07_q1.py
+
+(Close the graph window to let the program finish.)
+
+------------------------------------------------------------------------------------------
+ALGORITHM SHORT DESCRIPTION
+------------------------------------------------------------------------------------------
+
+Q.1 Simple Linear Regression
+    Predicts a number (target y) from ONE input feature x by fitting the best straight line y = m*x + c. The line is chosen by Ordinary Least Squares, i.e. minimising the sum of squared errors. Data is split into train/test, model is trained on train, and checked with MSE and R2 score (closer to 1 = better fit).
+
+
+------------------------------------------------------------------------------------------
+VIVA EXPLANATION Q.1
+------------------------------------------------------------------------------------------
+
+What the program does:
+  It fits Simple Linear Regression on Salary_positions.csv (Level vs Salary) and predicts the salary of level 11 and level 12 employees.
+
+How it works (step by step):
+  1. Load Salary_positions.csv; X = ['Level'], y = 'Salary'.
+  2. LinearRegression().fit(X, y) fits the best straight line on the whole data.
+  3. model.predict([[11]]) and model.predict([[12]]) predict the salaries for the new levels.
+  4. The predicted values are printed.
+
+Key concepts to mention:
+  - Simple linear regression and prediction on new (unseen) values - extrapolation.
+  - A straight line may fit poorly when the data is curved (salary grows faster at higher levels).
+
+Likely viva questions:
+  Q: What is being predicted?
+  A: Salary for levels 11 and 12.
+  Q: Why [[11]] with double brackets?
+  A: sklearn expects a 2-D array (samples x features).
+  Q: Is a straight line the best fit here?
+  A: Not really; polynomial regression usually fits this data better.
+  Q: What is extrapolation?
+  A: Predicting outside the range of the training data.

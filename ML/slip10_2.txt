@@ -1,0 +1,74 @@
+Q.2 Write a Python program to prepare Scatter Plot for Iris Dataset. Convert Categorical values in numeric format for a dataset. [13 M]
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import LabelEncoder
+from sklearn.datasets import load_iris
+
+iris = load_iris(as_frame=True)
+df = iris.frame
+df['species'] = df['target'].map(dict(enumerate(iris.target_names)))
+
+le = LabelEncoder()
+df['species_encoded'] = le.fit_transform(df['species'])
+
+plt.scatter(df['sepal length (cm)'], df['sepal width (cm)'], c=df['species_encoded'], cmap='viridis')
+plt.xlabel('Sepal Length')
+plt.ylabel('Sepal Width')
+plt.title('Iris Dataset Scatter Plot')
+plt.show()
+
+print(df.head())
+
+
+==========================================================================================
+HOW TO RUN Q.2 (Python on Ubuntu)
+==========================================================================================
+
+Install (one time only):
+  sudo apt update
+  sudo apt install -y python3-pip python3-pandas python3-numpy python3-matplotlib python3-sklearn python3-scipy python3-tk
+
+Then:
+  nano slip10_q2.py
+  (paste the code, then Ctrl+O, Enter, Ctrl+X)
+
+  python3 slip10_q2.py
+
+(Close the graph window to let the program finish.)
+
+------------------------------------------------------------------------------------------
+ALGORITHM SHORT DESCRIPTION
+------------------------------------------------------------------------------------------
+
+Q.2 Scatter Plot + Label Encoding
+    Machine learning models need numbers, so LabelEncoder converts the text class (setosa/versicolor/virginica) into 0/1/2. Then two features are plotted on X and Y axes and each class is coloured differently to see how the classes are separated.
+
+
+------------------------------------------------------------------------------------------
+VIVA EXPLANATION Q.2
+------------------------------------------------------------------------------------------
+
+What the program does:
+  It loads the Iris dataset, converts the categorical species name into numbers (0/1/2) with LabelEncoder, and draws a scatter plot of sepal length vs sepal width coloured by species.
+
+How it works (step by step):
+  1. load_iris(as_frame=True) gives a DataFrame; the 'target' column is mapped to species names (setosa, versicolor, virginica).
+  2. LabelEncoder().fit_transform() converts the species text into numeric codes 0, 1, 2 in a new column species_encoded.
+  3. plt.scatter() plots sepal length on X and sepal width on Y; c=species_encoded colours each class differently (cmap='viridis').
+  4. Axis labels and title are set, plt.show() displays the graph, and df.head() prints the first 5 rows including the encoded column.
+
+Key concepts to mention:
+  - Categorical -> numeric conversion (label encoding) because ML models need numbers.
+  - Scatter plot shows the relation between two features and how well classes are separated.
+  - Data visualisation / exploratory data analysis (EDA).
+
+Likely viva questions:
+  Q: Why convert categorical values to numbers?
+  A: ML algorithms work on numbers, not text.
+  Q: Which class is used for encoding?
+  A: sklearn.preprocessing.LabelEncoder.
+  Q: What does the colour in the plot represent?
+  A: The species (class) of each flower.
+  Q: Difference between label encoding and one-hot encoding?
+  A: Label encoding gives one integer per category; one-hot makes a separate 0/1 column per category (no false order).

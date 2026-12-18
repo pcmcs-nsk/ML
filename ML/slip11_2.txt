@@ -1,0 +1,124 @@
+Q.2 Write a python program to Implement Decision Tree classifier model on Data which is extracted from images that were taken from genuine and forged banknote-like specimens. (refer UCI dataset https://archive.ics.uci.edu/dataset/267/banknote+authentication) [13 M]
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+columns = ['variance', 'skewness', 'curtosis', 'entropy', 'class']
+df = pd.read_csv("data_banknote_authentication.txt", names=columns)
+
+X = df.drop('class', axis=1)
+y = df['class']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+model = DecisionTreeClassifier(criterion='entropy')
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print("Confusion Matrix:\n", confusion_matrix(y_test, y_pred))
+print("Classification Report:\n", classification_report(y_test, y_pred))
+
+
+==========================================================================================
+HOW TO RUN Q.2 (Python on Ubuntu)
+==========================================================================================
+
+Install (one time only):
+  sudo apt update
+  sudo apt install -y python3-pip python3-pandas python3-numpy python3-matplotlib python3-sklearn python3-scipy python3-tk
+
+Then:
+  nano slip11_q2.py
+  (paste the code, then Ctrl+O, Enter, Ctrl+X)
+
+Before running, create the dataset file (copy-paste this whole block in terminal):
+
+cat > data_banknote_authentication.txt << 'EOF'
+0.8862,4.359,4.1191,0.3035,0
+4.8202,1.1111,-2.6532,2.9823,0
+1.8703,6.3285,3.4037,1.817,0
+-0.9081,1.5397,-1.2812,-1.6262,0
+-3.5606,3.462,-11.1207,-0.4258,0
+3.8171,6.9371,-4.3603,0.8901,0
+0.3152,-2.1841,-3.4593,-2.7141,0
+2.9088,8.0801,-7.9402,-2.0986,0
+4.7349,4.981,2.5071,-4.0093,0
+4.8718,-3.8447,1.2603,1.7225,0
+7.1984,6.5577,4.0239,-2.2127,0
+1.2964,9.8471,0.5064,-1.2546,0
+-1.0264,4.753,3.0835,-2.5883,0
+1.2323,11.9023,1.2131,-1.5772,0
+-0.3425,0.9021,-0.5,1.7383,0
+0.9738,12.9717,-3.2148,-1.7152,0
+4.6089,2.799,-2.821,-1.2637,0
+3.6218,-4.5787,-0.4941,-1.2187,0
+1.4906,7.6768,-1.7742,-1.729,0
+2.5941,7.6442,-0.3847,2.0332,0
+-3.7693,1.4326,1.5687,-1.3261,1
+-0.5899,5.2742,8.5833,-1.8117,1
+1.7478,-6.0685,1.8342,-0.1026,1
+-1.2638,-0.2317,2.801,-0.237,1
+0.0864,-3.6098,4.8841,-2.3952,1
+0.7594,-4.3139,6.9852,-1.7016,1
+-1.4675,-10.1861,5.3421,0.5304,1
+-1.2675,-0.703,6.2516,1.7277,1
+-1.9751,-13.1932,6.73,-1.3304,1
+-3.9357,-1.7437,6.0573,-0.1093,1
+-2.3309,-4.0148,6.0174,2.5493,1
+-3.2099,-5.0525,6.4554,-4.4496,1
+-5.5074,5.8291,-2.0685,0.1499,1
+-3.6206,-8.8158,-2.9301,-2.8015,1
+0.4609,-11.9437,7.3817,-0.3734,1
+3.5458,-7.3727,10.0537,0.7777,1
+-2.2167,-13.3148,11.0378,-3.7288,1
+-2.6835,-0.5841,9.4638,-2.6909,1
+-1.58,-6.2929,9.7262,4.0093,1
+-6.0747,-0.4179,-6.4327,-0.9719,1
+EOF
+
+(This is small sample data. If you already have the real file, skip this and keep it in the same folder.)
+
+  python3 slip11_q2.py
+
+(Close the graph window to let the program finish.)
+
+------------------------------------------------------------------------------------------
+ALGORITHM SHORT DESCRIPTION
+------------------------------------------------------------------------------------------
+
+Q.2 Decision Tree Classifier
+    Builds a tree of if-else questions. At each node the feature that best splits the data (highest information gain / lowest Gini or entropy) is chosen, and splitting continues until leaves are pure. A new sample follows the questions from root to a leaf to get its class (e.g. Play Tennis = Yes/No, or genuine/forged note).
+
+
+------------------------------------------------------------------------------------------
+VIVA EXPLANATION Q.2
+------------------------------------------------------------------------------------------
+
+What the program does:
+  It builds a Decision Tree classifier on the UCI banknote authentication data to tell genuine from forged notes using 4 image features, and prints accuracy, confusion matrix and classification report.
+
+How it works (step by step):
+  1. The file has no header, so column names (variance, skewness, curtosis, entropy, class) are given with names=columns.
+  2. X = 4 image features; y = 'class' (0 genuine, 1 forged).
+  3. train_test_split(test_size=0.2, random_state=42).
+  4. DecisionTreeClassifier(criterion='entropy').fit() builds a tree by choosing, at each node, the feature split with the highest information gain.
+  5. predict(X_test) and evaluation with accuracy, confusion matrix and classification report.
+
+Key concepts to mention:
+  - Supervised classification; tree of if-else rules (root, internal nodes, leaves).
+  - Entropy measures impurity; information gain = entropy before split - entropy after split.
+  - Deep trees can overfit.
+
+Likely viva questions:
+  Q: What is entropy?
+  A: A measure of impurity/randomness of a node.
+  Q: What is information gain?
+  A: Reduction in entropy after splitting on a feature.
+  Q: Entropy vs Gini?
+  A: Two impurity measures; both choose the best split, Gini is the sklearn default.
+  Q: How to avoid overfitting in trees?
+  A: Limit max_depth or prune the tree.

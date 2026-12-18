@@ -1,0 +1,75 @@
+Q.2 Write a python program to implement k-nearest Neighbors ML algorithm to build prediction model (Use iris Dataset) [13 M]
+
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+iris = load_iris()
+X = iris.data
+y = iris.target
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+model = KNeighborsClassifier(n_neighbors=5)
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print("Confusion Matrix:\n", confusion_matrix(y_test, y_pred))
+print("Classification Report:\n", classification_report(y_test, y_pred))
+
+
+==========================================================================================
+HOW TO RUN Q.2 (Python on Ubuntu)
+==========================================================================================
+
+Install (one time only):
+  sudo apt update
+  sudo apt install -y python3-pip python3-pandas python3-numpy python3-matplotlib python3-sklearn python3-scipy python3-tk
+
+Then:
+  nano slip05_q2.py
+  (paste the code, then Ctrl+O, Enter, Ctrl+X)
+
+  python3 slip05_q2.py
+
+(Close the graph window to let the program finish.)
+
+------------------------------------------------------------------------------------------
+ALGORITHM SHORT DESCRIPTION
+------------------------------------------------------------------------------------------
+
+Q.2 K-Nearest Neighbors (KNN)
+    Lazy classifier. To predict a new point, find the K closest training points (Euclidean distance) and take a majority vote of their classes. No real training happens - the data is just stored. Evaluated with accuracy and confusion matrix.
+
+
+------------------------------------------------------------------------------------------
+VIVA EXPLANATION Q.2
+------------------------------------------------------------------------------------------
+
+What the program does:
+  It builds a K-Nearest Neighbors classifier on the Iris dataset to predict the flower species, and prints accuracy, confusion matrix and classification report.
+
+How it works (step by step):
+  1. load_iris() gives features X (4 measurements) and target y (3 species).
+  2. train_test_split(test_size=0.2, random_state=42).
+  3. KNeighborsClassifier(n_neighbors=5).fit() simply stores the training data.
+  4. predict(X_test): for each test flower it finds the 5 nearest training flowers (Euclidean distance) and takes a majority vote.
+  5. accuracy_score, confusion_matrix and classification_report evaluate the model.
+
+Key concepts to mention:
+  - Supervised classification; KNN is a lazy learner (no real training, works at prediction time).
+  - K = number of neighbours; small K -> overfitting, large K -> underfitting.
+  - Distance based, so feature scaling matters.
+
+Likely viva questions:
+  Q: How does KNN classify a point?
+  A: By majority vote of its K nearest neighbours.
+  Q: What is K here?
+  A: 5.
+  Q: Why is KNN called a lazy learner?
+  A: It does not build a model during training, it only stores the data.
+  Q: How to choose K?
+  A: Try several values (preferably odd) and pick the one with best accuracy on validation data.

@@ -1,0 +1,124 @@
+Q.1 Implement Ridge Regression and Lasso regression model using boston_houses.csv and take only 'RM' and 'Price' of the houses. Divide the data as training and testing data. Fit line using Ridge regression and to find price of a house if it contains 5 rooms and compare results. [13 M]
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import Ridge, Lasso
+from sklearn.metrics import mean_squared_error, r2_score
+
+df = pd.read_csv("boston_houses.csv")
+
+X = df[['RM']]
+y = df['Price']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+ridge = Ridge(alpha=1.0)
+ridge.fit(X_train, y_train)
+ridge_pred = ridge.predict(X_test)
+ridge_price = ridge.predict([[5]])
+
+lasso = Lasso(alpha=1.0)
+lasso.fit(X_train, y_train)
+lasso_pred = lasso.predict(X_test)
+lasso_price = lasso.predict([[5]])
+
+print("Ridge R2 Score:", r2_score(y_test, ridge_pred))
+print("Ridge MSE:", mean_squared_error(y_test, ridge_pred))
+print("Ridge predicted price for 5 rooms:", ridge_price[0])
+
+print("Lasso R2 Score:", r2_score(y_test, lasso_pred))
+print("Lasso MSE:", mean_squared_error(y_test, lasso_pred))
+print("Lasso predicted price for 5 rooms:", lasso_price[0])
+
+
+==========================================================================================
+HOW TO RUN Q.1 (Python on Ubuntu)
+==========================================================================================
+
+Install (one time only):
+  sudo apt update
+  sudo apt install -y python3-pip python3-pandas python3-numpy python3-matplotlib python3-sklearn python3-scipy python3-tk
+
+Then:
+  nano slip20_q1.py
+  (paste the code, then Ctrl+O, Enter, Ctrl+X)
+
+Before running, create the dataset file (copy-paste this whole block in terminal):
+
+cat > boston_houses.csv << 'EOF'
+RM,Price
+6.55,17.6
+8.3,35.0
+5.08,8.1
+8.29,28.7
+5.75,18.9
+6.19,17.6
+7.81,27.7
+6.14,14.4
+6.7,14.7
+4.61,9.6
+7.51,24.2
+6.65,15.4
+5.82,12.4
+7.65,24.7
+5.71,11.2
+6.31,16.4
+5.04,11.0
+6.11,15.6
+5.31,10.6
+5.55,14.4
+7.5,26.1
+5.62,14.0
+6.44,15.3
+8.42,32.4
+8.35,28.8
+7.4,25.4
+6.66,15.9
+5.61,15.4
+5.14,11.1
+8.38,27.2
+EOF
+
+(This is small sample data. If you already have the real file, skip this and keep it in the same folder.)
+
+  python3 slip20_q1.py
+
+(Close the graph window to let the program finish.)
+
+------------------------------------------------------------------------------------------
+ALGORITHM SHORT DESCRIPTION
+------------------------------------------------------------------------------------------
+
+Q.1 Ridge and Lasso Regression
+    Linear regression with a penalty to avoid overfitting. Ridge adds alpha * sum(w^2) (L2) and shrinks coefficients. Lasso adds alpha * sum(|w|) (L1) and can shrink some coefficients exactly to zero. Both are trained on train data and compared on test data (MSE, R2); then used to predict the price for a given RM value.
+
+
+------------------------------------------------------------------------------------------
+VIVA EXPLANATION Q.1
+------------------------------------------------------------------------------------------
+
+What the program does:
+  It fits Ridge and Lasso regression on RM vs Price of Boston houses, predicts the price of a house with 5 rooms with both models and compares their R2 and MSE.
+
+How it works (step by step):
+  1. Load boston_houses.csv; take only RM (X) and Price (y).
+  2. train_test_split(test_size=0.2, random_state=42).
+  3. Ridge(alpha=1.0) is fitted: linear regression with an L2 penalty (sum of squared coefficients) that shrinks the coefficients.
+  4. Lasso(alpha=1.0) is fitted: linear regression with an L1 penalty (sum of absolute coefficients) that can shrink coefficients to exactly 0.
+  5. Both models predict the test data and the price for 5 rooms (predict([[5]])).
+  6. R2, MSE and predicted prices of both are printed so that the results can be compared.
+
+Key concepts to mention:
+  - Regularisation reduces overfitting by penalising large coefficients.
+  - Ridge = L2 penalty, Lasso = L1 penalty (also does feature selection).
+  - alpha = strength of regularisation; alpha=0 is ordinary linear regression.
+
+Likely viva questions:
+  Q: Ridge vs Lasso?
+  A: Ridge uses L2 and shrinks coefficients; Lasso uses L1 and can make some exactly zero.
+  Q: What is alpha?
+  A: The regularisation strength.
+  Q: Why regularisation?
+  A: To prevent overfitting.
+  Q: Which is better here?
+  A: Compare the R2/MSE printed; with one feature both give very similar results.

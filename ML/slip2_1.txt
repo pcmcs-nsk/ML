@@ -1,0 +1,121 @@
+Q.1 Write a python program to implement simple Linear Regression for predicting house price. First find all null values in a given dataset and remove them. [13 M]
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+
+df = pd.read_csv("house_price.csv")
+print(df.isnull().sum())
+df = df.dropna()
+
+X = df[['area']]
+y = df['price']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+
+print("Coefficient:", model.coef_)
+print("Intercept:", model.intercept_)
+print("MSE:", mean_squared_error(y_test, y_pred))
+print("R2 Score:", r2_score(y_test, y_pred))
+
+
+==========================================================================================
+HOW TO RUN Q.1 (Python on Ubuntu)
+==========================================================================================
+
+Install (one time only):
+  sudo apt update
+  sudo apt install -y python3-pip python3-pandas python3-numpy python3-matplotlib python3-sklearn python3-scipy python3-tk
+
+Then:
+  nano slip02_q1.py
+  (paste the code, then Ctrl+O, Enter, Ctrl+X)
+
+Before running, create the dataset file (copy-paste this whole block in terminal):
+
+cat > house_price.csv << 'EOF'
+area,bedrooms,bathrooms,stories,price
+2467,4,1,1,4838618
+1539,1,3,2,3743107
+3282,2,3,3,6655052
+819,3,1,2,2564373
+3063,2,2,3,6123971
+2543,4,2,1,5455089
+1484,4,2,3,4104686
+2743,4,1,3,5610502
+1915,2,2,1,3935163
+3056,4,1,1,5813358
+3495,1,2,1,6221240
+1561,3,2,1,3638579
+2069,2,2,1,4112024
+1381,1,1,1,2565393
+2669,3,2,3,5471064
+2526,4,2,1,5220296
+3080,4,3,3,6733051
+2973,1,2,3,5623022
+3437,4,1,1,6276286
+3401,4,3,3,7177153
+3216,2,2,3,6359783
+1206,1,2,1,2684219
+913,4,1,1,2787063
+2101,4,2,2,4882179
+1731,2,3,1,3901653
+3215,1,3,2,6411175
+2951,1,1,2,5379124
+1941,2,2,2,4321365
+2353,4,1,2,4792523
+2391,2,3,2,5302953
+EOF
+
+(This is small sample data. If you already have the real file, skip this and keep it in the same folder.)
+
+  python3 slip02_q1.py
+
+(Close the graph window to let the program finish.)
+
+------------------------------------------------------------------------------------------
+ALGORITHM SHORT DESCRIPTION
+------------------------------------------------------------------------------------------
+
+Q.1 Simple Linear Regression
+    Predicts a number (target y) from ONE input feature x by fitting the best straight line y = m*x + c. The line is chosen by Ordinary Least Squares, i.e. minimising the sum of squared errors. Data is split into train/test, model is trained on train, and checked with MSE and R2 score (closer to 1 = better fit).
+
+
+------------------------------------------------------------------------------------------
+VIVA EXPLANATION Q.1
+------------------------------------------------------------------------------------------
+
+What the program does:
+  It predicts house price from ONE feature (area) using Simple Linear Regression. It first prints the number of null values per column, removes null rows, trains the model and prints coefficient, intercept, MSE and R2 score.
+
+How it works (step by step):
+  1. pd.read_csv() loads house_price.csv; df.isnull().sum() shows null values per column; df.dropna() removes rows having nulls.
+  2. X = df[['area']] (input feature, 2-D) and y = df['price'] (target).
+  3. train_test_split(test_size=0.2, random_state=42) keeps 80% for training and 20% for testing (same split every run).
+  4. LinearRegression().fit(X_train, y_train) finds the best line y = m*x + c by Ordinary Least Squares.
+  5. predict(X_test) gives predicted prices; coef_ is the slope m and intercept_ is c.
+  6. mean_squared_error and r2_score measure the quality of the predictions.
+
+Key concepts to mention:
+  - Supervised learning - regression (predicts a continuous number).
+  - Ordinary Least Squares minimises the sum of squared errors.
+  - MSE = average squared error (lower is better); R2 closer to 1 = better fit.
+  - Handling missing values with dropna().
+
+Likely viva questions:
+  Q: Which algorithm is used?
+  A: Simple Linear Regression (one input feature).
+  Q: Why split data into train and test?
+  A: To check how the model performs on unseen data.
+  Q: What do coefficient and intercept mean?
+  A: Slope: price change per unit of area; intercept: price when area is 0.
+  Q: What is R2 score?
+  A: Proportion of variance in price explained by the model.
+  Q: What does random_state do?
+  A: Fixes the random split so results are repeatable.

@@ -1,0 +1,110 @@
+Q.2 Use K-means clustering model and classify the employees into various income groups or clusters. Preprocess data if require (i.e. drop missing or null values). [13 M]
+
+import pandas as pd
+from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+
+df = pd.read_csv("employee_income.csv")
+df = df.dropna()
+
+X = df[['Age', 'Income']]
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+kmeans = KMeans(n_clusters=4, init='k-means++', random_state=42)
+df['Cluster'] = kmeans.fit_predict(X_scaled)
+
+print(df.groupby('Cluster').mean())
+
+
+==========================================================================================
+HOW TO RUN Q.2 (Python on Ubuntu)
+==========================================================================================
+
+Install (one time only):
+  sudo apt update
+  sudo apt install -y python3-pip python3-pandas python3-numpy python3-matplotlib python3-sklearn python3-scipy python3-tk
+
+Then:
+  nano slip06_q2.py
+  (paste the code, then Ctrl+O, Enter, Ctrl+X)
+
+Before running, create the dataset file (copy-paste this whole block in terminal):
+
+cat > employee_income.csv << 'EOF'
+Age,Income
+25,27082
+23,23083
+25,25134
+25,22607
+27,23914
+26,25333
+28,21578
+22,22761
+34,39204
+26,39727
+28,43000
+26,41429
+26,40624
+33,43698
+27,36973
+27,36040
+36,63937
+40,61371
+43,65559
+43,65736
+40,61315
+39,67160
+38,65565
+41,64231
+54,99174
+51,98559
+53,92209
+48,91665
+47,99155
+49,91572
+48,97572
+49,93125
+EOF
+
+(This is small sample data. If you already have the real file, skip this and keep it in the same folder.)
+
+  python3 slip06_q2.py
+
+(Close the graph window to let the program finish.)
+
+------------------------------------------------------------------------------------------
+ALGORITHM SHORT DESCRIPTION
+------------------------------------------------------------------------------------------
+
+Q.2 K-Means Clustering (unsupervised)
+    Groups similar data points into K clusters without any labels. Step 1: choose K and pick K random centroids. Step 2: assign every point to its nearest centroid. Step 3: move each centroid to the mean of its points. Repeat steps 2-3 until centroids stop changing. The elbow method (inertia vs K) helps pick the best K.
+
+
+------------------------------------------------------------------------------------------
+VIVA EXPLANATION Q.2
+------------------------------------------------------------------------------------------
+
+What the program does:
+  It groups employees into 4 income clusters using K-means on Age and Income after removing missing values and scaling the data. It prints the average values of every cluster.
+
+How it works (step by step):
+  1. Load employee_income.csv and drop null rows (preprocessing).
+  2. X = ['Age', 'Income']; StandardScaler makes both features mean 0 and standard deviation 1, so that Income (large numbers) does not dominate.
+  3. KMeans(n_clusters=4, init='k-means++', random_state=42).fit_predict(X_scaled) assigns a cluster number to each employee.
+  4. The cluster is stored in df['Cluster'] and df.groupby('Cluster').mean() shows the average Age and Income per cluster (income groups).
+
+Key concepts to mention:
+  - Unsupervised clustering with K-means.
+  - Feature scaling is important for distance based algorithms.
+  - Data preprocessing: removing nulls.
+
+Likely viva questions:
+  Q: Why scale the data?
+  A: K-means uses distance, so large-valued features would dominate.
+  Q: What is a centroid?
+  A: The mean point of a cluster.
+  Q: How are employees assigned to a cluster?
+  A: To the nearest centroid.
+  Q: How to choose number of clusters?
+  A: Elbow method or silhouette score.

@@ -1,0 +1,104 @@
+Q.1 Use Apriori algorithm on groceries dataset to find which items are brought together. Use minimum support =0.25 [13 M]
+
+import pandas as pd
+from mlxtend.preprocessing import TransactionEncoder
+from mlxtend.frequent_patterns import apriori, association_rules
+
+dataset = pd.read_csv("groceries.csv", header=None)
+transactions = dataset.apply(lambda row: row.dropna().tolist(), axis=1).tolist()
+
+te = TransactionEncoder()
+te_array = te.fit(transactions).transform(transactions)
+df = pd.DataFrame(te_array, columns=te.columns_)
+
+frequent_itemsets = apriori(df, min_support=0.25, use_colnames=True)
+print(frequent_itemsets)
+
+rules = association_rules(frequent_itemsets, metric="confidence", min_threshold=0.5)
+print(rules[['antecedents', 'consequents', 'support', 'confidence', 'lift']])
+
+
+==========================================================================================
+HOW TO RUN Q.1 (Python on Ubuntu)
+==========================================================================================
+
+Install (one time only):
+  sudo apt update
+  sudo apt install -y python3-pip python3-pandas python3-numpy python3-matplotlib python3-sklearn python3-scipy python3-tk
+  pip3 install mlxtend --no-deps --break-system-packages
+
+Then:
+  nano slip01_q1.py
+  (paste the code, then Ctrl+O, Enter, Ctrl+X)
+
+Before running, create the dataset file (copy-paste this whole block in terminal):
+
+cat > groceries.csv << 'EOF'
+milk,bread,butter,
+milk,bread,,
+bread,butter,eggs,
+milk,eggs,,
+milk,bread,cheese,
+bread,butter,,
+milk,bread,butter,eggs
+beer,diapers,milk,
+bread,eggs,,
+milk,butter,,
+milk,bread,eggs,
+bread,cheese,,
+milk,bread,butter,
+beer,bread,,
+milk,eggs,butter,
+bread,butter,milk,
+milk,cheese,,
+bread,milk,,
+eggs,bread,milk,
+butter,bread,,
+EOF
+
+(This is small sample data. If you already have the real file, skip this and keep it in the same folder.)
+
+  python3 slip01_q1.py
+
+(Close the graph window to let the program finish.)
+
+------------------------------------------------------------------------------------------
+ALGORITHM SHORT DESCRIPTION
+------------------------------------------------------------------------------------------
+
+Q.1 Apriori (Association Rule Mining)
+    Finds items that are bought together. Step 1: one-hot encode the transactions. Step 2: keep only itemsets whose support (fraction of transactions containing them) >= min_support, growing them 1-item -> 2-items -> 3-items (an itemset can be frequent only if all its subsets are frequent). Step 3: generate rules A -> B and keep those with confidence >= threshold. Lift > 1 means A and B are really related.
+
+
+------------------------------------------------------------------------------------------
+VIVA EXPLANATION Q.1
+------------------------------------------------------------------------------------------
+
+What the program does:
+  It reads groceries.csv (each row = one bill) and finds which items are bought together using the Apriori algorithm, with minimum support 0.25. It prints the frequent itemsets and then the association rules A -> B with support, confidence and lift.
+
+How it works (step by step):
+  1. Read the CSV with header=None and convert every row into a list of items (NaN/empty cells are dropped).
+  2. TransactionEncoder one-hot encodes the transactions into a True/False table (one column per item).
+  3. apriori(df, min_support=0.25, use_colnames=True) keeps only itemsets that appear in at least 25% of the bills.
+  4. Itemsets grow 1-item -> 2-items -> 3-items; an itemset can be frequent only if all its subsets are frequent (Apriori property), so many candidates are pruned early.
+  5. association_rules(..., metric='confidence', min_threshold=0.5) generates rules A -> B and keeps those with confidence >= 0.5.
+  6. The rules table prints antecedents, consequents, support, confidence and lift.
+
+Key concepts to mention:
+  - Support = fraction of transactions containing the itemset.
+  - Confidence = support(A,B) / support(A) = chance of B when A is bought.
+  - Lift = confidence / support(B); lift > 1 means A and B are really related, < 1 means weakly related.
+  - Unsupervised learning / Market Basket Analysis.
+
+Likely viva questions:
+  Q: Which algorithm is used and why?
+  A: Apriori; it finds items that are frequently bought together (market basket analysis).
+  Q: What is min_support?
+  A: Minimum fraction of transactions an itemset must appear in to be called frequent.
+  Q: What is the Apriori property?
+  A: All subsets of a frequent itemset must also be frequent; it is used to prune candidates.
+  Q: What does lift > 1 mean?
+  A: Buying A makes buying B more likely than by chance.
+  Q: Why one-hot encoding?
+  A: The algorithm needs a True/False table of item presence per transaction.

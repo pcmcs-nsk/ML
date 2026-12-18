@@ -1,0 +1,114 @@
+Q.2 Fit the simple linear regression and polynomial linear regression models to Salary_positions.csv data. Find which one is more accurately fitting to the given data. Also predict the salaries of level 11 and level 12 employees. [13 M]
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.metrics import r2_score
+
+df = pd.read_csv("Salary_positions.csv")
+
+X = df[['Level']]
+y = df['Salary']
+
+lin_model = LinearRegression()
+lin_model.fit(X, y)
+lin_pred = lin_model.predict(X)
+lin_r2 = r2_score(y, lin_pred)
+
+poly = PolynomialFeatures(degree=4)
+X_poly = poly.fit_transform(X)
+poly_model = LinearRegression()
+poly_model.fit(X_poly, y)
+poly_pred = poly_model.predict(X_poly)
+poly_r2 = r2_score(y, poly_pred)
+
+print("Simple Linear Regression R2 Score:", lin_r2)
+print("Polynomial Regression R2 Score:", poly_r2)
+
+print("Simple LR prediction level 11:", lin_model.predict([[11]])[0])
+print("Simple LR prediction level 12:", lin_model.predict([[12]])[0])
+
+print("Polynomial prediction level 11:", poly_model.predict(poly.transform([[11]]))[0])
+print("Polynomial prediction level 12:", poly_model.predict(poly.transform([[12]]))[0])
+
+plt.scatter(X, y, color='red')
+plt.plot(X, lin_pred, color='blue', label='Linear')
+plt.plot(X, poly_pred, color='green', label='Polynomial')
+plt.xlabel('Level')
+plt.ylabel('Salary')
+plt.legend()
+plt.show()
+
+
+==========================================================================================
+HOW TO RUN Q.2 (Python on Ubuntu)
+==========================================================================================
+
+Install (one time only):
+  sudo apt update
+  sudo apt install -y python3-pip python3-pandas python3-numpy python3-matplotlib python3-sklearn python3-scipy python3-tk
+
+Then:
+  nano slip12_q2.py
+  (paste the code, then Ctrl+O, Enter, Ctrl+X)
+
+Before running, create the dataset file (copy-paste this whole block in terminal):
+
+cat > Salary_positions.csv << 'EOF'
+Position,Level,Salary
+Business Analyst,1,45000
+Junior Consultant,2,50000
+Senior Consultant,3,60000
+Manager,4,80000
+Country Manager,5,110000
+Region Manager,6,150000
+Partner,7,200000
+Senior Partner,8,300000
+C-level,9,500000
+CEO,10,1000000
+EOF
+
+(This is small sample data. If you already have the real file, skip this and keep it in the same folder.)
+
+  python3 slip12_q2.py
+
+(Close the graph window to let the program finish.)
+
+------------------------------------------------------------------------------------------
+ALGORITHM SHORT DESCRIPTION
+------------------------------------------------------------------------------------------
+
+Q.2 Simple vs Polynomial Regression comparison
+    Both models are fitted on the same data. Simple regression draws a straight line, polynomial regression draws a curve. R2 score of both is compared - the one with higher R2 fits the data better (polynomial is usually better for salary vs level). The best model is then used to predict salary of level 11 and 12.
+
+
+------------------------------------------------------------------------------------------
+VIVA EXPLANATION Q.2
+------------------------------------------------------------------------------------------
+
+What the program does:
+  It fits both Simple Linear Regression and Polynomial Regression (degree 4) to Salary_positions.csv, compares their R2 scores to find which fits better, predicts the salary of level 11 and 12 with both, and plots both fits.
+
+How it works (step by step):
+  1. Load Salary_positions.csv; X = Level, y = Salary.
+  2. LinearRegression is fitted on X; its R2 score on the data is computed.
+  3. PolynomialFeatures(degree=4) creates the polynomial terms and another LinearRegression is fitted on them; its R2 is computed.
+  4. The two R2 scores are printed; the higher one fits the data better (polynomial, because salary grows non-linearly).
+  5. Salaries of level 11 and 12 are predicted by both models (the polynomial input must be transformed with poly.transform).
+  6. The data points are drawn in red with the linear (blue) and polynomial (green) curves.
+
+Key concepts to mention:
+  - Model comparison using R2 score.
+  - Polynomial regression fits curved data; a straight line underfits it.
+  - Predicting beyond the data range (extrapolation) with high degree polynomials can be unreliable.
+
+Likely viva questions:
+  Q: Which model fits better and why?
+  A: Polynomial, it has the higher R2 as the data is curved.
+  Q: What is underfitting?
+  A: Model too simple to capture the pattern (the straight line here).
+  Q: Why poly.transform for prediction?
+  A: The polynomial model was trained on transformed features, so new input needs the same transform.
+  Q: Risk of high degree?
+  A: Overfitting.

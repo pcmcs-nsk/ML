@@ -1,0 +1,100 @@
+Q.2 Write a python program to implement Polynomial Linear Regression for salary_positions dataset. [13 M]
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+
+df = pd.read_csv("Salary_positions.csv")
+
+X = df[['Level']]
+y = df['Salary']
+
+poly = PolynomialFeatures(degree=4)
+X_poly = poly.fit_transform(X)
+
+model = LinearRegression()
+model.fit(X_poly, y)
+
+y_pred = model.predict(X_poly)
+
+plt.scatter(X, y, color='red')
+plt.plot(X, y_pred, color='blue')
+plt.xlabel('Level')
+plt.ylabel('Salary')
+plt.title('Polynomial Regression')
+plt.show()
+
+print("Predicted salary for level 6.5:", model.predict(poly.transform([[6.5]]))[0])
+
+
+==========================================================================================
+HOW TO RUN Q.2 (Python on Ubuntu)
+==========================================================================================
+
+Install (one time only):
+  sudo apt update
+  sudo apt install -y python3-pip python3-pandas python3-numpy python3-matplotlib python3-sklearn python3-scipy python3-tk
+
+Then:
+  nano slip18_q2.py
+  (paste the code, then Ctrl+O, Enter, Ctrl+X)
+
+Before running, create the dataset file (copy-paste this whole block in terminal):
+
+cat > Salary_positions.csv << 'EOF'
+Position,Level,Salary
+Business Analyst,1,45000
+Junior Consultant,2,50000
+Senior Consultant,3,60000
+Manager,4,80000
+Country Manager,5,110000
+Region Manager,6,150000
+Partner,7,200000
+Senior Partner,8,300000
+C-level,9,500000
+CEO,10,1000000
+EOF
+
+(This is small sample data. If you already have the real file, skip this and keep it in the same folder.)
+
+  python3 slip18_q2.py
+
+(Close the graph window to let the program finish.)
+
+------------------------------------------------------------------------------------------
+ALGORITHM SHORT DESCRIPTION
+------------------------------------------------------------------------------------------
+
+Q.2 Polynomial Linear Regression
+    Used when data is curved. PolynomialFeatures adds powers of x (x, x^2, x^3 ...) and then ordinary linear regression is fitted on these new features, so the line becomes a curve: y = b0 + b1*x + b2*x^2 + ... Higher degree fits better but can overfit.
+
+
+------------------------------------------------------------------------------------------
+VIVA EXPLANATION Q.2
+------------------------------------------------------------------------------------------
+
+What the program does:
+  It fits Polynomial Regression (degree 4) to Salary_positions.csv (Level vs Salary), plots the fitted curve over the data points and predicts the salary for level 6.5.
+
+How it works (step by step):
+  1. Load Salary_positions.csv; X = Level, y = Salary.
+  2. PolynomialFeatures(degree=4).fit_transform(X) creates x, x^2, x^3, x^4 terms.
+  3. LinearRegression().fit(X_poly, y) learns the coefficients; predict(X_poly) gives the curve.
+  4. plt.scatter() (red points) and plt.plot() (blue curve) show the fit.
+  5. model.predict(poly.transform([[6.5]])) predicts the salary for level 6.5.
+
+Key concepts to mention:
+  - Polynomial regression fits a non-linear relationship.
+  - Degree controls flexibility: too low underfits, too high overfits.
+  - Whole data is used for fitting here (no train/test split).
+
+Likely viva questions:
+  Q: Why polynomial instead of linear?
+  A: Salary grows non-linearly with level.
+  Q: What is the degree?
+  A: Highest power of x used (4 here).
+  Q: Why use transform for 6.5?
+  A: The model needs the same polynomial features as in training.
+  Q: What is overfitting?
+  A: Curve follows noise and fails on new data.

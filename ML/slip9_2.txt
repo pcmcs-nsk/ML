@@ -1,0 +1,131 @@
+Q.2 Write a python program to implement Linear SVM using UniversalBank.csv [13 M]
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+df = pd.read_csv("UniversalBank.csv")
+df = df.drop(['ID', 'ZIP Code'], axis=1)
+
+X = df.drop('Personal Loan', axis=1)
+y = df['Personal Loan']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+model = SVC(kernel='linear')
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print("Confusion Matrix:\n", confusion_matrix(y_test, y_pred))
+print("Classification Report:\n", classification_report(y_test, y_pred))
+
+
+==========================================================================================
+HOW TO RUN Q.2 (Python on Ubuntu)
+==========================================================================================
+
+Install (one time only):
+  sudo apt update
+  sudo apt install -y python3-pip python3-pandas python3-numpy python3-matplotlib python3-sklearn python3-scipy python3-tk
+
+Then:
+  nano slip09_q2.py
+  (paste the code, then Ctrl+O, Enter, Ctrl+X)
+
+Before running, create the dataset file (copy-paste this whole block in terminal):
+
+cat > UniversalBank.csv << 'EOF'
+ID,Age,Experience,Income,ZIP Code,Family,CCAvg,Education,Mortgage,Personal Loan,Securities Account,CD Account,Online,CreditCard
+1,33,29,146,90587,1,6.3,2,0,1,1,0,0,1
+2,50,14,73,94934,1,4.2,3,200,0,1,1,0,1
+3,39,3,40,90664,2,6.5,2,0,0,0,1,1,1
+4,57,25,148,95309,4,7.5,1,0,1,1,1,1,1
+5,34,1,178,95742,3,2.3,2,100,1,1,0,0,0
+6,44,21,106,90871,3,5.1,3,0,0,0,1,1,1
+7,62,37,150,94380,4,2.2,2,0,1,1,1,1,0
+8,49,9,164,95462,4,5.6,3,200,1,0,0,1,1
+9,42,37,125,92059,1,7.6,3,100,1,0,1,0,1
+10,31,1,149,91335,4,2.7,3,0,1,1,1,1,0
+11,54,35,44,91785,1,1.3,2,0,0,0,1,1,0
+12,58,27,176,94523,4,3.1,2,100,1,1,1,1,0
+13,30,20,81,94233,1,6.6,1,100,0,1,0,0,1
+14,58,17,81,92432,1,4.3,2,100,0,0,1,1,0
+15,49,13,154,90851,4,6.6,2,100,1,0,0,1,0
+16,49,34,194,91533,2,5.3,1,200,1,0,0,0,1
+17,34,26,52,93854,2,3.2,3,0,0,0,0,1,1
+18,50,38,32,91255,4,1.2,1,200,0,1,0,0,1
+19,61,10,143,91961,4,6.3,3,200,1,0,1,1,1
+20,60,7,75,92125,4,6.4,1,0,0,1,0,1,1
+21,40,3,106,92547,2,6.2,3,0,0,0,1,1,0
+22,57,38,141,95116,4,0.1,3,0,0,1,1,0,1
+23,45,2,123,95710,1,0.4,2,200,0,1,1,1,1
+24,51,11,194,93434,1,5.9,3,0,0,0,0,0,0
+25,57,4,48,91290,4,1.0,3,100,0,1,1,1,0
+26,54,29,20,93563,4,5.6,1,200,0,1,1,1,1
+27,41,36,116,91086,4,0.3,1,0,1,0,0,1,0
+28,59,29,65,95604,4,6.9,1,0,0,0,1,1,1
+29,31,37,136,93887,2,1.5,1,200,1,0,1,0,1
+30,59,9,98,91195,1,2.6,2,0,1,1,0,0,1
+31,38,0,41,95158,4,0.3,1,200,0,1,1,0,0
+32,59,39,79,95660,2,3.7,3,100,0,0,1,0,0
+33,48,22,41,93951,4,1.0,1,100,0,1,1,1,1
+34,35,38,168,94517,2,6.0,3,100,1,1,1,1,1
+35,37,15,169,92442,3,0.1,1,0,1,1,1,0,1
+36,48,39,192,94931,3,7.4,3,200,0,1,0,0,0
+37,40,36,165,92003,4,3.8,2,100,1,0,1,1,1
+38,60,33,29,91691,3,4.1,3,0,0,0,0,0,0
+39,64,39,141,93459,3,7.1,3,0,1,1,1,1,0
+40,58,25,140,95794,2,6.5,1,0,1,0,0,0,1
+EOF
+
+(This is small sample data. If you already have the real file, skip this and keep it in the same folder.)
+
+  python3 slip09_q2.py
+
+(Close the graph window to let the program finish.)
+
+------------------------------------------------------------------------------------------
+ALGORITHM SHORT DESCRIPTION
+------------------------------------------------------------------------------------------
+
+Q.2 Linear SVM (Support Vector Machine)
+    Finds the straight line/hyperplane that separates the two classes with the MAXIMUM margin. Points closest to the line are the support vectors. Features are scaled with StandardScaler first because SVM is distance based. Evaluated with accuracy and confusion matrix.
+
+
+------------------------------------------------------------------------------------------
+VIVA EXPLANATION Q.2
+------------------------------------------------------------------------------------------
+
+What the program does:
+  It trains a Linear Support Vector Machine on UniversalBank.csv to predict whether a customer accepts a Personal Loan (0/1) and prints accuracy, confusion matrix and classification report.
+
+How it works (step by step):
+  1. Load UniversalBank.csv and drop the useless columns ID and ZIP Code.
+  2. X = all columns except 'Personal Loan'; y = 'Personal Loan'.
+  3. train_test_split(test_size=0.2, random_state=42).
+  4. StandardScaler: fit on train data, then transform both train and test (SVM is sensitive to feature scale).
+  5. SVC(kernel='linear').fit() finds the hyperplane that separates the two classes with the maximum margin.
+  6. predict(X_test) and print accuracy, confusion matrix and classification report.
+
+Key concepts to mention:
+  - SVM = supervised classification; finds the best separating hyperplane with maximum margin.
+  - Support vectors = the points closest to the hyperplane that define the margin.
+  - Linear kernel is used when the classes are (nearly) linearly separable.
+
+Likely viva questions:
+  Q: What is a support vector?
+  A: A training point lying on or closest to the margin.
+  Q: What is the margin?
+  A: Distance between the hyperplane and the nearest points of each class.
+  Q: Why scale the data?
+  A: SVM uses distances, so unscaled features distort the hyperplane.
+  Q: What other kernels exist?
+  A: Polynomial, RBF (Gaussian), sigmoid.

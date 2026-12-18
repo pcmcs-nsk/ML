@@ -1,0 +1,99 @@
+Q.2 Write a python program to implement Decision Tree whether or not to play Tennis. [13 M]
+
+import pandas as pd
+from sklearn.preprocessing import LabelEncoder
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("play_tennis.csv")
+
+le = LabelEncoder()
+df_encoded = df.apply(le.fit_transform)
+
+X = df_encoded.drop('play', axis=1)
+y = df_encoded['play']
+
+model = DecisionTreeClassifier(criterion='entropy')
+model.fit(X, y)
+
+plt.figure(figsize=(12, 8))
+plot_tree(model, feature_names=X.columns, class_names=['No', 'Yes'], filled=True)
+plt.show()
+
+print("Prediction for first row:", model.predict([X.iloc[0]]))
+
+
+==========================================================================================
+HOW TO RUN Q.2 (Python on Ubuntu)
+==========================================================================================
+
+Install (one time only):
+  sudo apt update
+  sudo apt install -y python3-pip python3-pandas python3-numpy python3-matplotlib python3-sklearn python3-scipy python3-tk
+
+Then:
+  nano slip20_q2.py
+  (paste the code, then Ctrl+O, Enter, Ctrl+X)
+
+Before running, create the dataset file (copy-paste this whole block in terminal):
+
+cat > play_tennis.csv << 'EOF'
+outlook,temp,humidity,wind,play
+Sunny,Hot,High,Weak,No
+Sunny,Hot,High,Strong,No
+Overcast,Hot,High,Weak,Yes
+Rainy,Mild,High,Weak,Yes
+Rainy,Cool,Normal,Weak,Yes
+Rainy,Cool,Normal,Strong,No
+Overcast,Cool,Normal,Strong,Yes
+Sunny,Mild,High,Weak,No
+Sunny,Cool,Normal,Weak,Yes
+Rainy,Mild,Normal,Weak,Yes
+Sunny,Mild,Normal,Strong,Yes
+Overcast,Mild,High,Strong,Yes
+Overcast,Hot,Normal,Weak,Yes
+Rainy,Mild,High,Strong,No
+EOF
+
+(This is small sample data. If you already have the real file, skip this and keep it in the same folder.)
+
+  python3 slip20_q2.py
+
+(Close the graph window to let the program finish.)
+
+------------------------------------------------------------------------------------------
+ALGORITHM SHORT DESCRIPTION
+------------------------------------------------------------------------------------------
+
+Q.2 Decision Tree Classifier
+    Builds a tree of if-else questions. At each node the feature that best splits the data (highest information gain / lowest Gini or entropy) is chosen, and splitting continues until leaves are pure. A new sample follows the questions from root to a leaf to get its class (e.g. Play Tennis = Yes/No, or genuine/forged note).
+
+
+------------------------------------------------------------------------------------------
+VIVA EXPLANATION Q.2
+------------------------------------------------------------------------------------------
+
+What the program does:
+  It builds a Decision Tree on the play_tennis data to decide whether or not to play tennis, draws the tree and predicts the first row.
+
+How it works (step by step):
+  1. Load play_tennis.csv; every column is text, so LabelEncoder converts all columns into numbers.
+  2. X = all columns except 'play'; y = 'play'.
+  3. DecisionTreeClassifier(criterion='entropy').fit(X, y) builds the tree using information gain.
+  4. plot_tree() draws the tree (feature names, class names No/Yes, coloured nodes).
+  5. model.predict([X.iloc[0]]) predicts the class of the first row (0 = No, 1 = Yes).
+
+Key concepts to mention:
+  - Decision tree = supervised classification with if-else rules.
+  - Entropy = impurity; information gain decides the root and the splits (ID3 idea).
+  - Leaf nodes give the final decision (Play / Don't play).
+
+Likely viva questions:
+  Q: Which feature becomes the root?
+  A: The one with the highest information gain (usually Outlook).
+  Q: What is entropy?
+  A: Measure of impurity of the data at a node.
+  Q: What is a leaf node?
+  A: A node giving the final class.
+  Q: Advantages of decision trees?
+  A: Easy to understand and visualise, work with categorical data.

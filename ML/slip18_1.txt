@@ -1,0 +1,107 @@
+Q.1 Write a python program to implement k-means algorithm on a Diabetes dataset. [13 M]
+
+import pandas as pd
+from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+
+df = pd.read_csv("diabetes.csv")
+X = df.drop('Outcome', axis=1)
+
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+kmeans = KMeans(n_clusters=2, init='k-means++', random_state=42)
+df['Cluster'] = kmeans.fit_predict(X_scaled)
+
+print(df.groupby('Cluster').mean())
+
+
+==========================================================================================
+HOW TO RUN Q.1 (Python on Ubuntu)
+==========================================================================================
+
+Install (one time only):
+  sudo apt update
+  sudo apt install -y python3-pip python3-pandas python3-numpy python3-matplotlib python3-sklearn python3-scipy python3-tk
+
+Then:
+  nano slip18_q1.py
+  (paste the code, then Ctrl+O, Enter, Ctrl+X)
+
+Before running, create the dataset file (copy-paste this whole block in terminal):
+
+cat > diabetes.csv << 'EOF'
+Pregnancies,Glucose,BloodPressure,SkinThickness,Insulin,BMI,DiabetesPedigreeFunction,Age,Outcome
+5,118,72,20,208,26.1,1.108,21,0
+2,107,93,21,117,33.4,1.45,31,0
+0,129,82,32,217,29.1,0.977,52,0
+3,102,76,34,129,24.5,0.627,56,0
+7,108,81,23,72,29.1,0.504,31,0
+6,101,80,33,187,29.6,0.608,33,0
+4,119,87,36,246,24.7,1.323,51,0
+9,121,77,14,256,26.5,0.335,37,0
+2,98,77,32,279,22.5,0.603,30,0
+6,88,62,12,51,24.4,1.071,48,0
+3,108,61,26,185,34.7,0.76,36,0
+1,102,83,36,35,31.0,0.937,41,0
+6,113,59,24,16,37.2,1.12,33,0
+0,125,60,13,96,22.8,0.16,58,0
+3,114,77,34,2,30.3,1.107,48,0
+8,159,75,27,291,31.1,1.372,29,1
+5,161,79,32,80,35.5,0.599,32,1
+8,136,67,16,82,38.8,0.226,23,1
+1,148,74,35,158,32.1,0.795,41,1
+0,158,69,16,292,34.3,0.426,40,1
+8,171,76,31,124,36.6,0.616,35,1
+2,158,75,35,96,27.8,1.263,59,1
+2,149,81,36,47,38.8,0.352,36,1
+9,157,65,34,257,30.8,0.638,29,1
+4,139,71,17,128,29.1,0.328,58,1
+1,163,78,20,246,31.6,1.368,35,1
+5,150,78,35,35,34.9,0.153,44,1
+1,137,96,13,112,35.0,0.397,37,1
+1,158,72,32,174,37.9,1.271,32,1
+0,156,71,16,292,31.6,1.24,38,1
+EOF
+
+(This is small sample data. If you already have the real file, skip this and keep it in the same folder.)
+
+  python3 slip18_q1.py
+
+(Close the graph window to let the program finish.)
+
+------------------------------------------------------------------------------------------
+ALGORITHM SHORT DESCRIPTION
+------------------------------------------------------------------------------------------
+
+Q.1 K-Means Clustering (unsupervised)
+    Groups similar data points into K clusters without any labels. Step 1: choose K and pick K random centroids. Step 2: assign every point to its nearest centroid. Step 3: move each centroid to the mean of its points. Repeat steps 2-3 until centroids stop changing. The elbow method (inertia vs K) helps pick the best K.
+
+
+------------------------------------------------------------------------------------------
+VIVA EXPLANATION Q.1
+------------------------------------------------------------------------------------------
+
+What the program does:
+  It groups the patients of the Diabetes dataset into 2 clusters using K-means (the 'Outcome' label is not used for clustering) and prints the average feature values of each cluster.
+
+How it works (step by step):
+  1. Load diabetes.csv and drop 'Outcome' so that only the features remain in X.
+  2. StandardScaler scales all features to the same range.
+  3. KMeans(n_clusters=2, init='k-means++', random_state=42).fit_predict(X_scaled) assigns each patient to a cluster.
+  4. df.groupby('Cluster').mean() shows how the two clusters differ.
+
+Key concepts to mention:
+  - Unsupervised clustering; labels are not used for training.
+  - Scaling is needed because features like Glucose and Insulin have very different ranges.
+  - n_clusters=2 because there are two outcomes (diabetic / non-diabetic).
+
+Likely viva questions:
+  Q: Why drop the Outcome column?
+  A: K-means is unsupervised and must not use the label.
+  Q: Why scale features?
+  A: K-means is distance based.
+  Q: How can clusters be checked?
+  A: Compare them with Outcome, or use the silhouette score.
+  Q: What does random_state do?
+  A: Makes the random centroid initialisation repeatable.

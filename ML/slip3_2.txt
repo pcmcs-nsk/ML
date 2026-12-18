@@ -1,0 +1,125 @@
+Q.2 Use dataset crash.csv is an accident survivor's dataset portal for USA hosted by data.gov. The dataset contains passengers age and speed of vehicle (mph) at the time of impact and fate of passengers (1 for survived and 0 for not survived) after a crash. use logistic regression to decide if the age and speed can predict the survivability of the passengers. [13 M]
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+df = pd.read_csv("crash.csv")
+
+X = df[['Age', 'Speed']]
+y = df['Survived']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+model = LogisticRegression()
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print("Confusion Matrix:\n", confusion_matrix(y_test, y_pred))
+print("Classification Report:\n", classification_report(y_test, y_pred))
+
+
+==========================================================================================
+HOW TO RUN Q.2 (Python on Ubuntu)
+==========================================================================================
+
+Install (one time only):
+  sudo apt update
+  sudo apt install -y python3-pip python3-pandas python3-numpy python3-matplotlib python3-sklearn python3-scipy python3-tk
+
+Then:
+  nano slip03_q2.py
+  (paste the code, then Ctrl+O, Enter, Ctrl+X)
+
+Before running, create the dataset file (copy-paste this whole block in terminal):
+
+cat > crash.csv << 'EOF'
+Age,Speed,Survived
+61,97,0
+65,78,0
+62,75,0
+55,35,1
+39,93,0
+74,51,1
+78,95,0
+60,38,0
+40,27,1
+49,87,0
+52,66,1
+22,51,0
+23,98,0
+48,97,0
+52,20,1
+31,70,0
+34,84,1
+26,75,0
+74,68,0
+49,61,0
+35,62,0
+66,44,1
+77,31,1
+36,51,1
+73,75,0
+65,95,0
+67,97,0
+50,36,1
+74,22,0
+27,99,0
+23,73,1
+77,80,0
+48,85,0
+42,48,1
+63,89,0
+36,71,0
+57,71,0
+70,50,0
+67,47,0
+25,50,1
+EOF
+
+(This is small sample data. If you already have the real file, skip this and keep it in the same folder.)
+
+  python3 slip03_q2.py
+
+(Close the graph window to let the program finish.)
+
+------------------------------------------------------------------------------------------
+ALGORITHM SHORT DESCRIPTION
+------------------------------------------------------------------------------------------
+
+Q.2 Logistic Regression
+    Classification algorithm (output 0/1, e.g. survived or not). It computes a weighted sum of inputs and passes it through the sigmoid function to get a probability between 0 and 1; probability >= 0.5 -> class 1 else class 0. Evaluated with accuracy, confusion matrix and classification report.
+
+
+------------------------------------------------------------------------------------------
+VIVA EXPLANATION Q.2
+------------------------------------------------------------------------------------------
+
+What the program does:
+  It uses Logistic Regression on crash.csv to decide whether age and speed can predict if a passenger survived (1) or not (0). It prints accuracy, confusion matrix and classification report.
+
+How it works (step by step):
+  1. Load crash.csv; X = ['Age', 'Speed'], y = 'Survived' (0/1).
+  2. train_test_split(test_size=0.2, random_state=42) splits the data.
+  3. LogisticRegression().fit() learns weights; it computes a weighted sum of inputs and passes it through the sigmoid function to get a probability.
+  4. predict(X_test) gives class 1 if probability >= 0.5, else class 0.
+  5. accuracy_score, confusion_matrix and classification_report (precision, recall, F1) evaluate the classifier.
+
+Key concepts to mention:
+  - Supervised learning - classification (despite the word 'regression' in the name).
+  - Sigmoid function squashes any value into the range 0 to 1.
+  - Confusion matrix = TP, TN, FP, FN counts.
+  - Precision, recall, F1-score, accuracy.
+
+Likely viva questions:
+  Q: Why is it called regression but used for classification?
+  A: It regresses the probability, then a threshold turns it into a class.
+  Q: What is the sigmoid function?
+  A: 1 / (1 + e^-z); outputs a value between 0 and 1.
+  Q: What is a confusion matrix?
+  A: Table of correct and wrong predictions per class.
+  Q: Linear vs logistic regression?
+  A: Linear predicts a number; logistic predicts a class probability.

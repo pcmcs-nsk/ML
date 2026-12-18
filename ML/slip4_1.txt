@@ -1,0 +1,132 @@
+Q.1 Write a python program to implement k-means algorithm on a mall_customers dataset. [13 M]
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+
+df = pd.read_csv("Mall_Customers.csv")
+X = df[['Annual Income (k$)', 'Spending Score (1-100)']]
+
+wcss = []
+for i in range(1, 11):
+    kmeans = KMeans(n_clusters=i, init='k-means++', random_state=42)
+    kmeans.fit(X)
+    wcss.append(kmeans.inertia_)
+
+plt.plot(range(1, 11), wcss)
+plt.xlabel('Number of Clusters')
+plt.ylabel('WCSS')
+plt.title('Elbow Method')
+plt.show()
+
+kmeans = KMeans(n_clusters=5, init='k-means++', random_state=42)
+y_kmeans = kmeans.fit_predict(X)
+
+plt.scatter(X.iloc[:, 0], X.iloc[:, 1], c=y_kmeans, cmap='rainbow')
+plt.xlabel('Annual Income (k$)')
+plt.ylabel('Spending Score (1-100)')
+plt.title('Customer Segments')
+plt.show()
+
+
+==========================================================================================
+HOW TO RUN Q.1 (Python on Ubuntu)
+==========================================================================================
+
+Install (one time only):
+  sudo apt update
+  sudo apt install -y python3-pip python3-pandas python3-numpy python3-matplotlib python3-sklearn python3-scipy python3-tk
+
+Then:
+  nano slip04_q1.py
+  (paste the code, then Ctrl+O, Enter, Ctrl+X)
+
+Before running, create the dataset file (copy-paste this whole block in terminal):
+
+cat > Mall_Customers.csv << 'EOF'
+CustomerID,Genre,Age,Annual Income (k$),Spending Score (1-100)
+1,Male,41,21,19
+2,Male,20,17,16
+3,Female,19,22,20
+4,Male,58,23,25
+5,Female,59,24,15
+6,Female,30,21,11
+7,Female,44,18,14
+8,Female,41,27,22
+9,Male,33,15,82
+10,Male,46,26,70
+11,Female,45,20,72
+12,Male,33,25,78
+13,Female,50,15,92
+14,Female,30,21,69
+15,Male,37,22,82
+16,Female,20,22,79
+17,Female,24,50,54
+18,Male,19,52,43
+19,Male,56,57,48
+20,Female,55,49,54
+21,Male,30,48,50
+22,Male,22,46,50
+23,Male,24,60,43
+24,Male,34,51,52
+25,Female,19,103,10
+26,Male,44,80,21
+27,Female,47,74,19
+28,Male,44,90,11
+29,Male,37,87,8
+30,Female,56,87,16
+31,Female,37,76,13
+32,Male,21,79,22
+33,Female,59,89,85
+34,Male,49,86,79
+35,Male,39,95,82
+36,Female,41,81,83
+37,Female,58,80,85
+38,Male,53,83,95
+39,Female,35,86,91
+40,Male,29,83,95
+EOF
+
+(This is small sample data. If you already have the real file, skip this and keep it in the same folder.)
+
+  python3 slip04_q1.py
+
+(Close the graph window to let the program finish.)
+
+------------------------------------------------------------------------------------------
+ALGORITHM SHORT DESCRIPTION
+------------------------------------------------------------------------------------------
+
+Q.1 K-Means Clustering (unsupervised)
+    Groups similar data points into K clusters without any labels. Step 1: choose K and pick K random centroids. Step 2: assign every point to its nearest centroid. Step 3: move each centroid to the mean of its points. Repeat steps 2-3 until centroids stop changing. The elbow method (inertia vs K) helps pick the best K.
+
+
+------------------------------------------------------------------------------------------
+VIVA EXPLANATION Q.1
+------------------------------------------------------------------------------------------
+
+What the program does:
+  It segments mall customers into groups by Annual Income and Spending Score using K-means. First the Elbow method is used to choose K, then K=5 clusters are formed and shown on a coloured scatter plot.
+
+How it works (step by step):
+  1. Load Mall_Customers.csv and take 'Annual Income (k$)' and 'Spending Score (1-100)' as X.
+  2. Loop K = 1 to 10: fit KMeans(init='k-means++') and store inertia_ (WCSS = within-cluster sum of squares).
+  3. Plot K vs WCSS (Elbow method); the bend (elbow) shows the best K, which is 5 here.
+  4. KMeans(n_clusters=5).fit_predict(X) assigns a cluster to each customer.
+  5. plt.scatter() draws the customers coloured by cluster (customer segments).
+
+Key concepts to mention:
+  - Unsupervised learning - clustering.
+  - K-means: choose K centroids, assign each point to the nearest centroid, recompute centroids, repeat until stable.
+  - WCSS / inertia = sum of squared distances of points to their cluster centre.
+  - k-means++ gives smarter initial centroids.
+
+Likely viva questions:
+  Q: How do you choose K?
+  A: Elbow method: plot WCSS against K and pick the bend.
+  Q: What is WCSS?
+  A: Within-cluster sum of squares; lower means tighter clusters.
+  Q: What is k-means++?
+  A: An initialisation that spreads the starting centroids apart.
+  Q: Is K-means supervised?
+  A: No, it is unsupervised.
