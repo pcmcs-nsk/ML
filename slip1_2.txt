@@ -22,20 +22,22 @@ print(df.head())
 
 
 ==========================================================================================
-HOW TO RUN Q.2 (Python on Ubuntu)
+HOW TO RUN Q.2 (Jupyter Notebook)
 ==========================================================================================
 
-Install (one time only):
-  sudo apt update
-  sudo apt install -y python3-pip python3-pandas python3-numpy python3-matplotlib python3-sklearn python3-scipy python3-tk
+If Jupyter Notebook is not installed, run these in Command Prompt / terminal:
 
-Then:
-  nano slip01_q2.py
-  (paste the code, then Ctrl+O, Enter, Ctrl+X)
+  pip install notebook          (install, one time only)
+  jupyter notebook              (start it; the browser opens)
 
-  python3 slip01_q2.py
+Then create a new Python 3 notebook and use one cell per step below.
+Run each cell with Shift+Enter.
 
-(Close the graph window to let the program finish.)
+Cell 1 (the program): paste the code of Q.2 given above and run it.
+  The graph appears directly below the cell. If it does not, add  %matplotlib inline  as the first line of the cell.
+
+Common errors:
+  ModuleNotFoundError: No module named X  ->  run  %pip install X  in a cell, then restart the kernel.
 
 ------------------------------------------------------------------------------------------
 ALGORITHM SHORT DESCRIPTION

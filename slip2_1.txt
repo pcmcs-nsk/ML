@@ -26,20 +26,20 @@ print("R2 Score:", r2_score(y_test, y_pred))
 
 
 ==========================================================================================
-HOW TO RUN Q.1 (Python on Ubuntu)
+HOW TO RUN Q.1 (Jupyter Notebook)
 ==========================================================================================
 
-Install (one time only):
-  sudo apt update
-  sudo apt install -y python3-pip python3-pandas python3-numpy python3-matplotlib python3-sklearn python3-scipy python3-tk
+If Jupyter Notebook is not installed, run these in Command Prompt / terminal:
 
-Then:
-  nano slip02_q1.py
-  (paste the code, then Ctrl+O, Enter, Ctrl+X)
+  pip install notebook          (install, one time only)
+  jupyter notebook              (start it; the browser opens)
 
-Before running, create the dataset file (copy-paste this whole block in terminal):
+Then create a new Python 3 notebook and use one cell per step below.
+Run each cell with Shift+Enter.
 
-cat > house_price.csv << 'EOF'
+Cell 1 (create the dataset file - skip this if you already have the real house_price.csv in the notebook folder):
+
+%%writefile house_price.csv
 area,bedrooms,bathrooms,stories,price
 2467,4,1,1,4838618
 1539,1,3,2,3743107
@@ -71,13 +71,14 @@ area,bedrooms,bathrooms,stories,price
 1941,2,2,2,4321365
 2353,4,1,2,4792523
 2391,2,3,2,5302953
-EOF
 
-(This is small sample data. If you already have the real file, skip this and keep it in the same folder.)
+Cell 2 (the program): paste the code of Q.1 given above and run it.
 
-  python3 slip02_q1.py
+Note: the dataset file must be in the SAME folder as the notebook (check with  !dir  on Windows or  !ls  on Linux).
 
-(Close the graph window to let the program finish.)
+Common errors:
+  ModuleNotFoundError: No module named X  ->  run  %pip install X  in a cell, then restart the kernel.
+  FileNotFoundError: xyz.csv              ->  csv is not in the notebook folder (see Cell above or move the file there).
 
 ------------------------------------------------------------------------------------------
 ALGORITHM SHORT DESCRIPTION
